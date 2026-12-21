@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mentoring — John Kenedy</title>
+<meta name="description" content="One-on-one Android mentoring with John Kenedy: career and interviews, a study plan that fits you, and code and architecture reviews.">
+<meta name="claude:search" content="A dark, animated mentoring page for an Android engineer: a chat that types itself, cards that tilt toward the cursor, a level picker that builds a plan, and a path a heart walks along as you scroll.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0C'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%238B5CFF' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="common.css">
+<style>
+  /* ---------- hero ---------- */
+  .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 40px; align-items: center; min-height: min(860px, calc(100vh - 76px)); padding-top: 20px; padding-bottom: 60px; }
+  .hero .copy > * { animation: rise .9s cubic-bezier(.2,.8,.2,1) backwards; }
+  .hero .copy > :nth-child(1) { animation-delay: .05s; } .hero .copy > :nth-child(3) { animation-delay: .35s; } .hero .copy > :nth-child(4) { animation-delay: .45s; } .hero .copy > :nth-child(5) { animation-delay: .55s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  .facts { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 46px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .facts div { font-size: 13px; color: var(--muted); }
+  .facts b { display: block; font: 800 28px/1.1 "Inter Display", Inter, sans-serif; color: var(--ink); letter-spacing: -.02em; }
+  .facts b em { font-style: normal; color: var(--accent); }
+
+  /* the chat that types itself */
+  .chat-wrap { position: relative; animation: arrive 1.2s cubic-bezier(.2,.8,.2,1) .3s backwards; }
+  @keyframes arrive { from { opacity: 0; transform: translateY(50px) scale(.95); } }
+  .chat { position: relative; z-index: 2; border-radius: 26px; border: 1px solid rgba(255,255,255,.1); background: linear-gradient(180deg, rgba(24,22,30,.92), rgba(14,13,18,.92));
+    box-shadow: 0 40px 120px -30px rgba(139,92,255,.45), 0 0 0 1px rgba(0,0,0,.4); overflow: hidden; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .chat .top { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+  .chat .top canvas { width: 44px; height: 44px; }
+  .chat .top b { display: block; font-size: 15px; }
+  .chat .top small { color: var(--muted); font-size: 12px; display: flex; align-items: center; gap: 6px; }
+  .chat .top small::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #3BD671; box-shadow: 0 0 8px #3BD671; }
+  .chat .body { height: 380px; padding: 22px 20px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; overflow: hidden; }
+  .msg { max-width: 82%; padding: 12px 16px; border-radius: 18px; font-size: 15px; line-height: 1.45; opacity: 0; transform: translateY(14px) scale(.96); transition: opacity .45s, transform .55s cubic-bezier(.2,.8,.2,1); }
+  .msg.show { opacity: 1; transform: none; }
+  .msg.you { align-self: flex-end; background: rgba(255,255,255,.07); border-bottom-right-radius: 6px; }
+  .msg.me { align-self: flex-start; background: var(--accent); color: #fff; border-bottom-left-radius: 6px; }
+  .msg.typing { display: inline-flex; gap: 5px; padding: 15px 16px; background: rgba(139,92,255,.35); }
+  .msg.typing i { width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: dot 1s infinite; }
+  .msg.typing i:nth-child(2) { animation-delay: .15s; } .msg.typing i:nth-child(3) { animation-delay: .3s; }
+  @keyframes dot { 0%, 60%, 100% { transform: translateY(0); opacity: .5; } 30% { transform: translateY(-5px); opacity: 1; } }
+  .chat .composer { display: flex; align-items: center; gap: 10px; margin: 0 16px 16px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  .chat .composer span { flex: 1; }
+  .chat .composer svg { width: 18px; height: 18px; fill: var(--accent); }
+  .chat-wrap .orb { position: absolute; z-index: 1; border-radius: 50%; filter: blur(50px); pointer-events: none; }
+  .chat-wrap .o1 { width: 260px; height: 260px; right: -60px; top: -50px; background: rgba(139,92,255,.35); animation: orb 9s ease-in-out infinite; }
+  .chat-wrap .o2 { width: 200px; height: 200px; left: -40px; bottom: -40px; background: rgba(183,155,255,.18); animation: orb 11s ease-in-out infinite reverse; }
+  @keyframes orb { 50% { transform: translate(30px, 40px) scale(1.15); } }
+  .chat-wrap canvas.peek { position: absolute; z-index: 3; width: 150px; height: 150px; right: -36px; bottom: -58px; }
+
+  /* ---------- tracks ---------- */
+  .section { padding-top: 110px; }
+  .tracks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .track .ico { width: 58px; height: 58px; border-radius: 16px; display: grid; place-items: center; background: rgba(139,92,255,.12); border: 1px solid rgba(139,92,255,.35); margin-bottom: 22px; }
+  .track .ico svg { width: 30px; height: 30px; fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .track .ico svg .draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s cubic-bezier(.65,0,.35,1) .3s; }
+  .track.in .ico svg .draw { stroke-dashoffset: 0; }
+  .track h3 { font-size: 22px; margin: 0 0 10px; letter-spacing: -.015em; }
+  .track p { color: var(--muted); margin: 0 0 18px; }
+  .track ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .track li { position: relative; padding-left: 26px; font-size: 15px; }
+  .track li::before { content: ""; position: absolute; left: 0; top: .45em; width: 14px; height: 8px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg) scale(0); transform-origin: 30% 70%; transition: transform .5s cubic-bezier(.34,1.56,.64,1); }
+  .track.in li::before { transform: rotate(-45deg) scale(1); }
+  .track.in li:nth-child(1)::before { transition-delay: .8s; } .track.in li:nth-child(2)::before { transition-delay: .95s; } .track.in li:nth-child(3)::before { transition-delay: 1.1s; }
+
+  /* ---------- level picker ---------- */
+  .picker { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 50px; align-items: center; }
+  .seg { position: relative; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .seg button { position: relative; z-index: 1; appearance: none; cursor: pointer; text-align: left; padding: 18px 18px; border-radius: 16px; border: 1px solid var(--line); background: rgba(255,255,255,.025); color: var(--muted);
+    font: 600 16px/1.2 Inter, sans-serif; transition: color .3s, border-color .3s, background .3s, transform .3s; }
+  .seg button small { display: block; font-weight: 400; font-size: 13px; margin-top: 6px; color: var(--muted); }
+  .seg button:hover { color: var(--ink); transform: translateY(-2px); }
+  .seg button.on { color: var(--ink); border-color: var(--accent); background: rgba(139,92,255,.14); box-shadow: 0 10px 40px -12px rgba(139,92,255,.6); }
+  .picker .who { display: flex; align-items: center; gap: 14px; margin-top: 26px; color: var(--muted); }
+  .picker .who canvas { width: 86px; height: 86px; flex: none; }
+  .plan { position: relative; display: grid; gap: 14px; }
+  .plan .stepc { display: grid; grid-template-columns: 56px 1fr; gap: 18px; align-items: start; padding: 22px 24px; border-radius: 20px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+    transition: opacity .35s, transform .5s cubic-bezier(.2,.8,.2,1), filter .35s; }
+  .plan.swap .stepc { opacity: 0; transform: translateX(26px); filter: blur(4px); }
+  .plan .stepc:nth-child(2) { transition-delay: .06s; } .plan .stepc:nth-child(3) { transition-delay: .12s; }
+  .plan .n { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; font: 700 18px/1 "JetBrains Mono", monospace; color: var(--accent); background: rgba(139,92,255,.1); border: 1px solid rgba(139,92,255,.3); }
+  .plan h4 { margin: 4px 0 4px; font-size: 18px; }
+  .plan p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* ---------- how it works: a path the heart walks along ---------- */
+  .how { position: relative; }
+  .road { position: relative; height: 900px; }
+  .road svg.path { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .road svg.path .bg { fill: none; stroke: rgba(255,255,255,.07); stroke-width: 3; stroke-dasharray: 2 12; stroke-linecap: round; }
+  .road svg.path .fg { fill: none; stroke: url(#roadGrad); stroke-width: 4; stroke-linecap: round; }
+  .road canvas.walker { position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; left: 0; top: 0; z-index: 2; }
+  .stop { position: absolute; width: min(420px, 44%); }
+  .stop .k { font: 700 13px/1 "JetBrains Mono", monospace; color: var(--accent); letter-spacing: .1em; }
+  .stop h3 { font-size: clamp(22px, 2.4vw, 30px); margin: 10px 0 10px; letter-spacing: -.02em; }
+  .stop p { color: var(--muted); margin: 0; }
+  .stop.s1 { left: 0; top: 30px; } .stop.s2 { right: 0; top: 350px; text-align: right; } .stop.s3 { left: 0; top: 670px; }
+
+  .faqwrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 50px; }
+
+  @media (max-width: 980px) {
+    .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 10px; }
+    .tracks { grid-template-columns: minmax(0, 1fr); }
+    .picker, .faqwrap { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+    .road { height: auto; display: grid; gap: 40px; padding-left: 70px; }
+    .road svg.path { width: 60px; }
+    .stop { position: relative; width: auto; left: auto !important; right: auto !important; top: auto !important; text-align: left !important; }
+  }
+  @media (max-width: 560px) { .seg { grid-template-columns: minmax(0, 1fr); } .chat .body { height: 340px; } .chat-wrap canvas.peek { right: -10px; } }
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<div class="room" id="room"></div>
+<div class="progress" id="progress"></div>
+
+<div class="bar" id="bar">
+<header class="wrap">
+  <a class="brand" href="index.html" aria-label="John Kenedy, home"><span class="b1">John</span><span class="b2">Kenedy<i>.</i></span></a>
+  <nav>
+    <a href="index.html#work">Work</a><a href="mentoring.html" class="on">Mentoring</a><a href="course.html">Course</a><a href="index.html#contact">Contact</a>
+    <span class="icons">
+      <a href="https://www.linkedin.com/in/johnkenedy/" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg></a>
+      <a href="https://github.com/johnkenedy" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a>
+      <a href="https://www.youtube.com/@johnkenedy" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.8 3.1z"/></svg></a>
+    </span>
+  </nav>
+</header>
+</div>
+
+<main>
+<section class="wrap hero" data-say="One on one. Just you and him.|Psst. The chat on the right types itself.">
+  <div class="copy">
+    <span class="pill">Android mentoring · open</span>
+    <h1 class="big"><span class="first">Mentoring</span><span class="last">One on one<i>.</i></span></h1>
+    <p class="lede">Six years building Android apps for banking, insurance and airlines. <b>I'll help you get unstuck, study the right things and get hired</b>, with honest reviews of your code along the way.</p>
+    <div class="cta">
+      <a class="btn violet" id="ctaTop" href="https://www.linkedin.com/in/johnkenedy/" data-hover-say="Say hi! He's friendly.|A few lines is enough."><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg>Message me on LinkedIn</a>
+      <a class="link" href="#how">How it works ↓</a>
+    </div>
+    <div class="facts">
+      <div><b data-count="6">0</b>years of Android</div>
+      <div><b>Kotlin<em>.</em></b>Compose, KMP, Clean Arch</div>
+      <div><b>EN<em>·</em>PT</b>English or Portuguese</div>
+    </div>
+  </div>
+  <div class="chat-wrap">
+    <div class="orb o1"></div><div class="orb o2"></div>
+    <div class="chat" aria-label="An example conversation">
+      <div class="top"><canvas class="jkheart" data-look="0.6,0.2"></canvas><div><b>John Kenedy</b><small>Android engineer</small></div></div>
+      <div class="body" id="chatBody"></div>
+      <div class="composer"><span>Write a message…</span><svg viewBox="0 0 24 24"><path d="M3 20.5 21 12 3 3.5v6.6l12 1.9-12 1.9z"/></svg></div>
+    </div>
+    <canvas class="jkheart peek" data-talk="#ctaTop, .chat"></canvas>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="mq">
+  <code><b>fun</b> interview()</code><code>Jetpack Compose</code><code>Kotlin Coroutines</code><code>Flow</code><code>Clean Architecture</code><code>MVVM · MVI</code><code>Kotlin Multiplatform</code><code>Testing</code><code>CI/CD</code><code>Code review</code><code>System design</code><code>CV in English</code><code>Mock interviews</code>
+</div></div>
+
+<section class="wrap section" id="tracks" data-say="Pick what hurts most.|The reviews are honest. Kind, but honest.">
+  <div class="sec-head" data-reveal><h2 class="sig"><span class="s1">What</span><span class="s2">we work on<i>.</i></span></h2><p>Three things, mixed however you need them. Most people start with one and add the others.</p></div>
+  <div class="tracks" data-stagger>
+    <article class="card tilt track" data-reveal>
+      <div class="ico"><svg viewBox="0 0 32 32"><path class="draw" pathLength="1" d="M5 11h22v15H5zM12 11V7h8v4M5 17h22"/></svg></div>
+      <h3>Career and interviews</h3>
+      <p>Get the interview, then pass it. Including roles abroad.</p>
+      <ul><li>CV and LinkedIn that read like an engineer</li><li>Mock technical interviews, with feedback</li><li>What international teams look for</li></ul>
+    </article>
+    <article class="card tilt track" data-reveal>
+      <div class="ico"><svg viewBox="0 0 32 32"><path class="draw" pathLength="1" d="M6 26c4-1 3-8 8-9s5 4 9 2 3-8 3-12M23 7l3 0 0 3M6 26l-1-3"/></svg></div>
+      <h3>A study plan for you</h3>
+      <p>Stop collecting tutorials. Study the next right thing.</p>
+      <ul><li>Where you are and where you want to be</li><li>A plan by weeks, with real projects</li><li>Check-ins to keep it moving</li></ul>
+    </article>
+    <article class="card tilt track" data-reveal>
+      <div class="ico"><svg viewBox="0 0 32 32"><path class="draw" pathLength="1" d="M11 9l-7 7 7 7M21 9l7 7-7 7M18 6l-4 20"/></svg></div>
+      <h3>Code and architecture review</h3>
+      <p>Your code, read the way a senior would read it.</p>
+      <ul><li>What a reviewer would flag, and why</li><li>Architecture you can defend in an interview</li><li>Compose, state and coroutines done right</li></ul>
+    </article>
+  </div>
+</section>
+
+<section class="wrap section" id="level" data-say="Tap your level. I'll wait.|Every plan starts somewhere.">
+  <div class="sec-head" data-reveal><h2 class="sig"><span class="s1">Where</span><span class="s2">are you now<i>?</i></span></h2><p>Pick the closest one. This is how a first plan usually starts.</p></div>
+  <div class="picker">
+    <div data-reveal>
+      <div class="seg" id="seg">
+        <button data-k="student" class="on">Learning<small>Studying, no job yet</small></button>
+        <button data-k="junior">Junior<small>First Android role</small></button>
+        <button data-k="mid">Mid-level<small>Aiming for senior</small></button>
+        <button data-k="abroad">Moving abroad<small>UK, Europe, remote</small></button>
+      </div>
+      <div class="who"><canvas class="jkheart" data-talk="#seg button"></canvas><span id="whoLine">Good place to start. Let's build habits that last.</span></div>
+    </div>
+    <div class="plan" id="plan" data-reveal></div>
+  </div>
+</section>
+
+<section class="wrap section how" id="how" data-say="Three steps. That's it.|Follow me down the path.">
+  <div class="sec-head" data-reveal><h2 class="sig"><span class="s1">How</span><span class="s2">it works<i>.</i></span></h2><p>No forms, no funnels. A conversation first.</p></div>
+  <div class="road" id="road">
+    <svg class="path" id="roadSvg" preserveAspectRatio="none">
+      <defs><linearGradient id="roadGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B5CFF"/><stop offset="1" stop-color="#B79BFF"/></linearGradient></defs>
+      <path class="bg" id="roadBg"/><path class="fg" id="roadFg"/>
+    </svg>
+    <canvas class="jkheart walker" id="walker" data-look="0,0.6"></canvas>
+    <div class="stop s1" data-reveal><div class="k">01</div><h3>Message me on LinkedIn</h3><p>Tell me where you are, what you've tried, and where you want to get. A few lines is enough.</p></div>
+    <div class="stop s2" data-reveal><div class="k">02</div><h3>We pick the format</h3><p>A single session to unblock something, or a few over some weeks. We agree on it before anything starts.</p></div>
+    <div class="stop s3" data-reveal><div class="k">03</div><h3>You leave with a plan</h3><p>Written next steps after every session, and reviews of your code as you go.</p></div>
+  </div>
+</section>
+
+<section class="wrap section" id="faq" data-say="Questions? Me too.|Ask him anything on LinkedIn.">
+  <div class="faqwrap">
+    <div data-reveal><h2 class="sig"><span class="s1">Good</span><span class="s2">questions<i>.</i></span></h2></div>
+    <div class="faq" data-reveal>
+      <details><summary>How much does it cost?<span class="plus"></span></summary><div class="ans"><p>It depends on the format. Send me a message on LinkedIn with what you need and I'll tell you before anything is booked.</p></div></details>
+      <details><summary>Do I need to be experienced?<span class="plus"></span></summary><div class="ans"><p>No. If you're still learning, we start with a plan and small projects. If you're already working, we start from your code and your goals.</p></div></details>
+      <details><summary>Which language do we speak?<span class="plus"></span></summary><div class="ans"><p>English or Portuguese, whichever you prefer.</p></div></details>
+      <details><summary>Can you help me move to another country?<span class="plus"></span></summary><div class="ans"><p>I can help with the engineering side: a CV and LinkedIn in English, interview practice, and what changes when you join an international team. Visas and relocation are outside what I do.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="band" data-reveal data-say="This is the button. Right there.|One message. That's the whole step.">
+    <h2>Stuck, or ready for the next step?</h2>
+    <p>Write me on LinkedIn. Tell me where you are and where you want to be, and we'll take it from there.</p>
+    <div class="cta"><a class="btn" id="ctaBottom" href="https://www.linkedin.com/in/johnkenedy/" data-hover-say="Yes! That one.|Go on, a few lines is enough."><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg>Message me on LinkedIn</a><a class="link" href="course.html">Or see the course →</a></div>
+    <canvas class="jkheart" data-talk="#ctaBottom"></canvas>
+  </div>
+  <footer class="foot">
+    <span>&copy; 2026 John Kenedy</span>
+    <nav><a href="index.html">Home</a><a href="course.html">Course</a><a href="https://www.linkedin.com/in/johnkenedy/">LinkedIn</a><a href="https://github.com/johnkenedy">GitHub</a><a href="https://www.youtube.com/@johnkenedy">YouTube</a></nav>
+  </footer>
+</section>
+</main>
+
+<script src="common.js"></script>
+<script>
+{
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- the chat types itself, then starts again
+  const script = [
+    ['you', "Hi John! I'm a junior Android dev and I feel stuck. Everyone says \u201cbuild projects\u201d, but which ones?"],
+    ['me', "Let's start from your code. Can you send me a repo you're proud of?"],
+    ['you', 'Sent! It\u2019s a Compose app with Retrofit.'],
+    ['me', 'Nice. Two things a senior would flag, one thing to learn next, and a small project that shows it. Plan coming soon.'],
+  ];
+  const body = document.getElementById('chatBody');
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  async function play() {
+    while (true) {
+      body.innerHTML = '';
+      for (const [who, text] of script) {
+        if (who === 'me') {
+          const t = document.createElement('div'); t.className = 'msg me typing'; t.innerHTML = '<i></i><i></i><i></i>';
+          body.appendChild(t); await wait(30); t.classList.add('show'); await wait(1300); t.remove();
+        } else await wait(700);
+        const m = document.createElement('div'); m.className = 'msg ' + who; m.textContent = text; body.appendChild(m);
+        await wait(30); m.classList.add('show'); await wait(1500 + text.length * 18);
+      }
+      await wait(3500);
+      for (const m of body.children) { m.classList.remove('show'); }
+      await wait(600);
+    }
+  }
+  if (still) { for (const [who, text] of script) { const m = document.createElement('div'); m.className = 'msg show ' + who; m.textContent = text; body.appendChild(m); } } else play();
+
+  // ---- count up
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; io.unobserve(e.target);
+    const to = +e.target.dataset.count, t0 = performance.now();
+    const tick = now => { const k = Math.min(1, (now - t0) / 1200), v = Math.round(to * (1 - Math.pow(1 - k, 3))); e.target.textContent = v + (k >= 1 ? '+' : ''); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }));
+  document.querySelectorAll('[data-count]').forEach(el => io.observe(el));
+
+  // ---- duplicate the marquee so it loops without a seam
+  const mq = document.getElementById('mq'); mq.innerHTML += mq.innerHTML;
+
+  // ---- level picker
+  const plans = {
+    student: ['Good place to start. Let\u2019s build habits that last.', [
+      ['Kotlin that sticks', 'The parts of the language you\u2019ll use every day, practised until they\u2019re automatic.'],
+      ['One Compose app, finished', 'Small, polished and on GitHub. Finished beats ambitious.'],
+      ['A CV for your first interview', 'Projects explained the way recruiters read them.']]],
+    junior: ['You\u2019re in. Now let\u2019s make you hard to ignore.', [
+      ['A senior-style review', 'Your real code, read line by line: what to fix and why it matters.'],
+      ['Architecture you can defend', 'MVVM or MVI with clear layers, and the trade-offs in plain words.'],
+      ['A plan towards mid-level', 'The skills that separate the levels, one project at a time.']]],
+    mid: ['The jump to senior is about ownership. Let\u2019s show it.', [
+      ['Design-style interviews', 'Talk through an app\u2019s architecture out loud, with constraints and trade-offs.'],
+      ['Quality you can measure', 'Testing, performance and CI: the parts seniors are trusted with.'],
+      ['Senior signals', 'A CV and LinkedIn that show impact, not a list of libraries.']]],
+    abroad: ['Different market, same craft. Let\u2019s get you through the door.', [
+      ['CV and LinkedIn in English', 'Written for UK and European companies, and the way they hire.'],
+      ['Mock interviews', 'Technical and behavioural, in English, with honest feedback.'],
+      ['The first months', 'What changes day to day when you join an international team.']]],
+  };
+  const plan = document.getElementById('plan'), whoLine = document.getElementById('whoLine');
+  const render = k => {
+    const [line, steps] = plans[k];
+    plan.innerHTML = steps.map(([h, p], i) => `<div class="stepc"><div class="n">0${i + 1}</div><div><h4>${h}</h4><p>${p}</p></div></div>`).join('');
+    whoLine.textContent = line;
+  };
+  render('student');
+  for (const b of document.querySelectorAll('#seg button')) b.addEventListener('click', () => {
+    if (b.classList.contains('on')) return;
+    document.querySelectorAll('#seg button').forEach(x => x.classList.toggle('on', x === b));
+    plan.classList.add('swap');
+    setTimeout(() => { render(b.dataset.k); requestAnimationFrame(() => requestAnimationFrame(() => plan.classList.remove('swap'))); }, 330);
+  });
+
+  // ---- the road: drawn as you scroll, with the heart walking at its tip
+  const road = document.getElementById('road'), svg = document.getElementById('roadSvg'), bg = document.getElementById('roadBg'), fg = document.getElementById('roadFg'), walker = document.getElementById('walker');
+  let len = 0;
+  const layout = () => {
+    const w = road.clientWidth, h = road.clientHeight, narrow = innerWidth <= 980;
+    svg.setAttribute('viewBox', `0 0 ${narrow ? 60 : w} ${h}`);
+    const d = narrow
+      ? `M30 0 L30 ${h}`
+      : `M${w * .5} 0 C ${w * .5} ${h * .15}, ${w * .53} ${h * .22}, ${w * .5} ${h * .32} S ${w * .43} ${h * .52}, ${w * .5} ${h * .64} S ${w * .56} ${h * .88}, ${w * .5} ${h}`;
+    bg.setAttribute('d', d); fg.setAttribute('d', d);
+    len = fg.getTotalLength(); fg.style.strokeDasharray = len; update();
+  };
+  const update = () => {
+    const r = road.getBoundingClientRect();
+    const k = Math.max(0, Math.min(1, (innerHeight * .62 - r.top) / r.height));
+    fg.style.strokeDashoffset = len * (1 - k);
+    const p = fg.getPointAtLength(len * k), sr = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+    walker.style.left = (sr.left - r.left + p.x * sr.width / vb.width) + 'px';
+    walker.style.top = (p.y * sr.height / vb.height) + 'px';
+  };
+  addEventListener('scroll', update, { passive: true }); addEventListener('resize', layout);
+  document.fonts.ready.then(layout); layout();
+}
+</script>
+<div id="buddy" aria-hidden="true"></div>
+<div id="buddy-say" class="buddy-say" aria-live="polite"><span class="shown"></span><span class="rest"></span></div>
+<script src="composeApp.js"></script>
+</body>
+</html>

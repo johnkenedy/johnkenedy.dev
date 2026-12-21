@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compose from zero — a course by John Kenedy</title>
+<meta name="description" content="Compose from zero: a beginner Jetpack Compose course by John Kenedy, coming soon. From your first composable to a small app you'll be proud of.">
+<meta name="claude:search" content="A dark, animated course page for a beginner Jetpack Compose course, coming soon: Compose keywords orbit a heart, a phone runs the code of each step as you build along, a curriculum line fills as you scroll.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0C'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%238B5CFF' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="common.css">
+<style>
+  /* ---------- hero: Compose keywords orbit the heart ---------- */
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 30px; align-items: center; min-height: min(860px, calc(100vh - 76px)); padding-top: 10px; padding-bottom: 50px; }
+  .hero .copy > * { animation: rise .9s cubic-bezier(.2,.8,.2,1) backwards; }
+  .hero .copy > :nth-child(3) { animation-delay: .35s; } .hero .copy > :nth-child(4) { animation-delay: .45s; } .hero .copy > :nth-child(5) { animation-delay: .55s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  .orbit { position: relative; height: 560px; perspective: 900px; animation: arrive 1.4s cubic-bezier(.2,.8,.2,1) .2s backwards; }
+  @keyframes arrive { from { opacity: 0; transform: scale(.85); } }
+  .orbit .ring { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+  .orbit canvas.core { position: absolute; left: 50%; top: 50%; width: 340px; height: 340px; margin: -170px 0 0 -170px; z-index: 5; transform: translateZ(0); }
+  .orbit .chip { position: absolute; left: 50%; top: 50%; white-space: nowrap; font: 500 15px/1 "JetBrains Mono", monospace; padding: 11px 15px; border-radius: 12px; color: var(--ink);
+    background: rgba(20,18,26,.85); border: 1px solid rgba(139,92,255,.35); box-shadow: 0 10px 30px -10px rgba(0,0,0,.8); will-change: transform, opacity; }
+  .orbit .chip b { color: var(--accent); font-weight: 400; }
+  .orbit .halo2 { position: absolute; left: 50%; top: 50%; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; background: radial-gradient(closest-side, rgba(139,92,255,.22), transparent); filter: blur(30px); }
+  .orbit .ellipse { position: absolute; left: 50%; top: 50%; width: 560px; height: 180px; margin: -90px 0 0 -280px; border-radius: 50%; border: 1px dashed rgba(139,92,255,.25); transform: rotate(-12deg); }
+  .facts { display: flex; gap: 30px; flex-wrap: wrap; margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .facts div { font-size: 13px; color: var(--muted); }
+  .facts b { display: block; font: 800 28px/1.1 "Inter Display", Inter, sans-serif; color: var(--ink); letter-spacing: -.02em; }
+
+  /* ---------- build along ---------- */
+  .section { padding-top: 110px; }
+  .build { display: grid; grid-template-columns: minmax(0, 1.15fr) auto; gap: 50px; align-items: center; }
+  .code { border-radius: 22px; border: 1px solid var(--line); background: #0D0C11; overflow: hidden; box-shadow: 0 40px 100px -40px rgba(139,92,255,.4); }
+  .code .tabs { display: flex; gap: 4px; padding: 10px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.02); overflow-x: auto; }
+  .code .tabs button { position: relative; appearance: none; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 14px; background: transparent; color: var(--muted); font: 500 14px/1 Inter, sans-serif; white-space: nowrap; overflow: hidden; transition: color .2s, background .2s; }
+  .code .tabs button:hover { color: var(--ink); }
+  .code .tabs button.on { color: var(--ink); background: rgba(139,92,255,.16); }
+  .code .tabs button .bar2 { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+  .code .tabs button.on .bar2 { animation: fill var(--dur, 7s) linear forwards; }
+  .code .tabs.paused button.on .bar2 { animation: none; transform: scaleX(1); opacity: .5; }
+  @keyframes fill { to { transform: scaleX(1); } }
+  .code pre { margin: 0; padding: 20px 0; min-height: 470px; font: 14px/1.75 "JetBrains Mono", monospace; color: #D9D9E0; overflow-x: auto; counter-reset: ln; }
+  .code .ln { display: block; padding: 0 22px 0 58px; position: relative; white-space: pre; transition: background .4s; }
+  .code .ln::before { counter-increment: ln; content: counter(ln); position: absolute; left: 0; width: 38px; text-align: right; color: #4A4A55; }
+  .code .ln.new { background: rgba(139,92,255,.12); animation: lnIn .5s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--k) * 45ms); }
+  .code .ln.new::after { content: "+"; position: absolute; left: 44px; color: var(--accent); }
+  @keyframes lnIn { from { opacity: 0; transform: translateX(-12px); background: rgba(139,92,255,.35); } }
+  .tk-k { color: #C792EA; } .tk-a { color: #FFCB6B; } .tk-s { color: #C3E88D; } .tk-n { color: #F78C6C; } .tk-f { color: #82AAFF; } .tk-c { color: #5C5C6A; }
+  .code .note { padding: 14px 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; align-items: center; gap: 10px; min-height: 52px; }
+  .code .note::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); flex: none; }
+
+  /* ---------- curriculum ---------- */
+  .curr { position: relative; padding-left: 70px; }
+  .curr .line { position: absolute; left: 24px; top: 0; bottom: 0; width: 2px; background: rgba(255,255,255,.07); border-radius: 2px; }
+  .curr .line i { position: absolute; inset: 0; background: linear-gradient(var(--accent), var(--accent2)); transform-origin: 0 0; transform: scaleY(var(--f, 0)); box-shadow: 0 0 12px var(--accent); border-radius: 2px; }
+  .mod { position: relative; margin-bottom: 16px; }
+  .mod .dot { position: absolute; left: -54px; top: 26px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255,255,255,.18); background: var(--bg); transition: border-color .4s, background .4s, box-shadow .4s, transform .4s; }
+  .mod.lit .dot { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 6px rgba(139,92,255,.18), 0 0 18px var(--accent); transform: scale(1.1); }
+  .mod .card { display: grid; grid-template-columns: 64px 1fr auto; gap: 18px; align-items: center; padding: 22px 26px; cursor: pointer; }
+  .mod .num { font: 800 34px/1 "Inter Display", Inter, sans-serif; color: rgba(255,255,255,.14); transition: color .4s; }
+  .mod.lit .num { color: var(--accent); }
+  .mod h3 { margin: 0; font-size: 20px; letter-spacing: -.01em; }
+  .mod .sub { color: var(--muted); font-size: 15px; margin-top: 4px; }
+  .mod .chev { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: transform .4s, background .3s; }
+  .mod .chev::before { content: ""; width: 8px; height: 8px; border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: rotate(45deg) translate(-2px, -2px); }
+  .mod.open .chev { transform: rotate(180deg); background: rgba(139,92,255,.2); }
+  .mod .lessons { grid-column: 2 / 4; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s cubic-bezier(.2,.8,.2,1); }
+  .mod.open .lessons { grid-template-rows: 1fr; }
+  .mod .lessons > div { overflow: hidden; }
+  .mod .lessons ul { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .mod .lessons li { font: 13px/1 "JetBrains Mono", monospace; padding: 9px 12px; border-radius: 9px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+  .mod.final .card { border-color: rgba(139,92,255,.45); background: radial-gradient(500px 200px at 90% 0%, rgba(139,92,255,.2), transparent 70%), linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015)); }
+
+  /* ---------- the app you'll build ---------- */
+  .final-app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+  .tapbox { position: relative; height: 440px; border-radius: 30px; border: 1px solid var(--line); background: radial-gradient(circle at 50% 55%, rgba(139,92,255,.16), transparent 60%), rgba(255,255,255,.015); overflow: hidden; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+  .tapbox canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .tapbox .count { position: absolute; left: 0; right: 0; bottom: 26px; text-align: center; font: 700 20px/1 Inter, sans-serif; }
+  .tapbox .count small { display: block; margin-top: 8px; font: 400 13px/1 Inter, sans-serif; color: var(--muted); }
+
+  .whos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .whos .card h3 { margin: 14px 0 8px; font-size: 20px; }
+  .whos .card p { margin: 0; color: var(--muted); }
+  .whos .emoji { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: rgba(139,92,255,.12); border: 1px solid rgba(139,92,255,.35); font: 700 18px/1 "JetBrains Mono", monospace; color: var(--accent); }
+  .faqwrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 50px; }
+
+  @media (max-width: 980px) {
+    .hero, .final-app, .faqwrap { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .orbit { height: 440px; } .orbit canvas.core { width: 260px; height: 260px; margin: -130px 0 0 -130px; }
+    .build { grid-template-columns: minmax(0, 1fr); } .build .stage { order: -1; }
+    .whos { grid-template-columns: minmax(0, 1fr); }
+    .curr { padding-left: 46px; } .curr .line { left: 12px; } .mod .dot { left: -42px; }
+    .mod .card { grid-template-columns: 44px 1fr auto; padding: 18px; } .mod .num { font-size: 26px; } .mod .lessons { grid-column: 1 / 4; }
+  }
+  @media (max-width: 560px) { .orbit .chip { font-size: 12px; padding: 8px 10px; } .code pre { font-size: 12px; min-height: 420px; } }
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<div class="room" id="room"></div>
+<div class="progress" id="progress"></div>
+
+<div class="bar" id="bar">
+<header class="wrap">
+  <a class="brand" href="index.html" aria-label="John Kenedy, home"><span class="b1">John</span><span class="b2">Kenedy<i>.</i></span></a>
+  <nav>
+    <a href="index.html#work">Work</a><a href="mentoring.html">Mentoring</a><a href="course.html" class="on">Course</a><a href="index.html#contact">Contact</a>
+    <span class="icons">
+      <a href="https://www.linkedin.com/in/johnkenedy/" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg></a>
+      <a href="https://github.com/johnkenedy" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a>
+      <a href="https://www.youtube.com/@johnkenedy" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.8 3.1z"/></svg></a>
+    </span>
+  </nav>
+</header>
+</div>
+
+<main>
+<section class="wrap hero" data-say="A whole course! About me, sort of.|Those words orbiting me? You'll know them all.">
+  <div class="copy">
+    <span class="pill">Coming soon</span>
+    <h1 class="big"><span class="first">Compose</span><span class="last">From zero<i>.</i></span></h1>
+    <p class="lede">A beginner course on Jetpack Compose. <b>From your first composable to a small app you'll be proud of</b>: the heart that lives on this site.</p>
+    <div class="cta">
+      <a class="btn violet" id="notifyTop" href="https://www.youtube.com/@johnkenedy?sub_confirmation=1" data-hover-say="Subscribers hear first.|Ring the bell too!"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.8 3.1z"/></svg>Get notified on YouTube</a>
+      <a class="link" href="#build">Try a lesson ↓</a>
+    </div>
+    <div class="facts">
+      <div><b>8</b>modules</div>
+      <div><b>1</b>app you'll finish</div>
+      <div><b>0</b>experience needed</div>
+    </div>
+  </div>
+  <div class="orbit" id="orbit">
+    <div class="halo2"></div><div class="ellipse"></div>
+    <div class="ring" id="ring">
+      <span class="chip"><b>@</b>Composable</span><span class="chip">Column</span><span class="chip">Row</span><span class="chip">Box</span>
+      <span class="chip">Modifier<b>.</b>padding</span><span class="chip">remember</span><span class="chip">LazyColumn</span><span class="chip">animate<b>*</b>AsState</span>
+      <span class="chip">LaunchedEffect</span><span class="chip">spring()</span><span class="chip">Canvas</span><span class="chip">mutableStateOf</span>
+      <canvas class="jkheart core" data-talk="#notifyTop, #ring .chip"></canvas>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" id="build" data-say="That phone runs the code. For real.|Tap the button in the phone!|Each step adds a few lines. That's the trick.">
+  <div class="sec-head" data-reveal><h2 class="sig"><span class="s1">Build</span><span class="s2">along<i>.</i></span></h2><p>A taste of how the course works: a few new lines each step, running live in the phone. It's real Compose, compiled for the web.</p></div>
+  <div class="build">
+    <div class="code" data-reveal>
+      <div class="tabs" id="tabs"></div>
+      <pre id="pre"></pre>
+      <div class="note" id="note"></div>
+    </div>
+    <div class="stage" data-reveal>
+      <div class="halo"></div>
+      <div class="float">
+        <div class="device" data-ry="-14" data-rx="3" style="--rx:0deg;--ry:0deg">
+          <div class="back"></div>
+          <div class="front"><div class="screen"><div class="booting"></div><div id="phone-build"></div><div class="island"></div><div class="glare"></div></div></div>
+        </div>
+      </div>
+      <div class="floor"></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" id="curriculum" data-say="Eight stops. The last one is me!|Click a module to peek inside.">
+  <div class="sec-head" data-reveal><h2 class="sig"><span class="s1">What</span><span class="s2">you'll learn<i>.</i></span></h2><p>Short modules, each ending with something running on your phone. The plan may still change a little before launch.</p></div>
+  <div class="curr" id="curr"><div class="line"><i></i></div></div>
+</section>
+
+<section class="wrap section" id="app" data-say="Go on, tap me. Well, my twin.|You'll build this. All of it.">
+  <div class="final-app">
+    <div data-reveal>
+      <h2 class="sig"><span class="s1">The</span><span class="s2">final app<i>.</i></span></h2>
+      <p class="lede">The course ends with the heart: drawn with a Canvas, squashing on a spring when you tap it, with eyes that follow you. The same one in the phone on the <a class="link" href="index.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:4px">home page</a>.</p>
+      <p class="lede" style="margin-top:-14px">Tap the one on the right. Then imagine having written it.</p>
+    </div>
+    <div class="tapbox" id="tapbox" data-reveal data-hover-say="Tap! Tap tap tap!|That's my twin in there."><canvas id="tapc"></canvas><div class="count"><span id="likes">0 likes</span><small>Canvas + Animatable + spring()</small></div></div>
+  </div>
+</section>
+
+<section class="wrap section" id="who" data-say="Who's it for? Probably you.">
+  <div class="sec-head" data-reveal><h2 class="sig"><span class="s1">Who</span><span class="s2">it's for<i>.</i></span></h2></div>
+  <div class="whos" data-stagger>
+    <div class="card tilt" data-reveal><div class="emoji">{ }</div><h3>Starting out</h3><p>You know a bit of programming and want your first real Android UI. Module 00 covers the Kotlin you need.</p></div>
+    <div class="card tilt" data-reveal><div class="emoji">&lt;/&gt;</div><h3>Coming from XML</h3><p>You've built screens with layouts and fragments. Here's the same thinking, the Compose way.</p></div>
+    <div class="card tilt" data-reveal><div class="emoji">?!</div><h3>Just curious</h3><p>You've heard about declarative UI and want to see what it feels like, one small step at a time.</p></div>
+  </div>
+</section>
+
+<section class="wrap section" id="faq" data-say="Questions? Same.">
+  <div class="faqwrap">
+    <div data-reveal><h2 class="sig"><span class="s1">Good</span><span class="s2">questions<i>.</i></span></h2></div>
+    <div class="faq" data-reveal>
+      <details><summary>When does it open?<span class="plus"></span></summary><div class="ans"><p>Soon. Subscribers on YouTube and followers on LinkedIn hear first.</p></div></details>
+      <details><summary>How much will it cost?<span class="plus"></span></summary><div class="ans"><p>Not announced yet. It'll be on this page before it opens.</p></div></details>
+      <details><summary>Do I need to know Kotlin?<span class="plus"></span></summary><div class="ans"><p>A little helps. If you've never written Kotlin, module 00 covers what you need for the rest of the course.</p></div></details>
+      <details><summary>Which language is it in?<span class="plus"></span></summary><div class="ans"><p>English.</p></div></details>
+      <details><summary>Prefer someone to guide you one on one?<span class="plus"></span></summary><div class="ans"><p>That's what <a class="link" href="mentoring.html" style="color:var(--ink)">mentoring</a> is for.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="band" data-reveal data-say="Subscribe and you'll know first.|I'll be in every lesson. Promise.">
+    <h2>Be there on day one.</h2>
+    <p>The course opens soon. Subscribe on YouTube or follow on LinkedIn, and you'll know when it does.</p>
+    <div class="cta"><a class="btn" id="notifyBottom" href="https://www.youtube.com/@johnkenedy?sub_confirmation=1" data-hover-say="Yes! That one.|Day one, together."><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.8 3.1z"/></svg>Subscribe on YouTube</a><a class="link" href="https://www.linkedin.com/in/johnkenedy/">Follow on LinkedIn →</a></div>
+    <canvas class="jkheart" data-talk="#notifyBottom"></canvas>
+  </div>
+  <footer class="foot">
+    <span>&copy; 2026 John Kenedy</span>
+    <nav><a href="index.html">Home</a><a href="mentoring.html">Mentoring</a><a href="https://www.linkedin.com/in/johnkenedy/">LinkedIn</a><a href="https://github.com/johnkenedy">GitHub</a><a href="https://www.youtube.com/@johnkenedy">YouTube</a></nav>
+  </footer>
+</section>
+</main>
+
+<script src="common.js"></script>
+<script>
+{
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const touch = matchMedia('(hover: none)').matches;
+
+  // ---------------------------------------------------------------- orbit: chips circle the heart, passing in front and behind it
+  const ring = document.getElementById('ring'), orbit = document.getElementById('orbit');
+  const chips = [...ring.querySelectorAll('.chip')];
+  let a0 = 0, tiltX = 0, tiltY = 0;
+  const spin = () => {
+    const w = orbit.clientWidth, rx = Math.min(300, w * .46), ry = rx * .32, rot = -12 * Math.PI / 180;
+    chips.forEach((c, i) => {
+      const a = a0 + i / chips.length * Math.PI * 2, z = Math.sin(a);
+      let x = Math.cos(a) * rx, y = z * ry;
+      const X = x * Math.cos(rot) - y * Math.sin(rot), Y = x * Math.sin(rot) + y * Math.cos(rot);
+      const k = .72 + .38 * (z + 1) / 2;
+      c.style.transform = `translate(-50%, -50%) translate3d(${X + tiltY * 18 * z}px, ${Y + tiltX * 12}px, ${z * 140}px) scale(${k})`;   // real depth: in front of the heart, or behind it
+      c.style.opacity = (.35 + .65 * (z + 1) / 2).toFixed(2);
+      c.style.zIndex = z > 0 ? 6 : 4;
+      c.style.filter = z < -.2 ? `blur(${(-z - .2) * 2.2}px)` : 'none';
+    });
+    if (!still) a0 += .0032;
+    requestAnimationFrame(spin);
+  };
+  spin();
+  if (!touch) addEventListener('mousemove', e => { tiltY = (e.clientX / innerWidth - .5) * 2; tiltX = (e.clientY / innerHeight - .5) * 2; ring.style.transform = `rotateX(${tiltX * -6}deg) rotateY(${tiltY * 8}deg)`; }, { passive: true });
+
+  // ---------------------------------------------------------------- build along: code tabs drive the phone (window.jkStep)
+  const steps = [
+    { t: 'Hello', note: 'A composable is just a function. Text draws text. That\u2019s the whole app, for now.', code:
+`@Composable
+fun Hello() {
+    Text("Hello, Compose!")
+}` },
+    { t: 'Layout', note: 'Column stacks its children. The button doesn\u2019t do anything yet, but press it: it squashes.', code:
+`@Composable
+fun Hello() {
+    Column(horizontalAlignment = CenterHorizontally) {
+        Text("Hello, Compose!")
+        Text("A Column stacks things.")
+        Button(onClick = {}) { Text("Tap me") }
+    }
+}` },
+    { t: 'State', note: 'remember keeps the count between redraws. Change it, and Compose redraws what reads it. Tap the button in the phone.', code:
+`@Composable
+fun Counter() {
+    var count by remember { mutableIntStateOf(0) }
+    Column(horizontalAlignment = CenterHorizontally) {
+        Text("$count")
+        Text("taps so far")
+        Button(onClick = { count++ }) { Text("Tap me") }
+    }
+}` },
+    { t: 'Animation', note: 'Animatable plus a bouncy spring: snap small, spring back. Tap Like a few times, fast.', code:
+`@Composable
+fun LikeButton() {
+    var count by remember { mutableIntStateOf(0) }
+    val bump = remember { Animatable(1f) }
+    val scope = rememberCoroutineScope()
+    Column(horizontalAlignment = CenterHorizontally) {
+        Heart(Modifier.scale(bump.value))
+        Text("$count")
+        Button(onClick = {
+            count++
+            scope.launch {
+                bump.snapTo(0.82f)
+                bump.animateTo(1f, spring(dampingRatio = 0.2f))
+            }
+        }) { Text("Like") }
+    }
+}` },
+    { t: 'The heart', note: 'The final project in miniature: a Canvas, a tap gesture and a spring. Tap the heart.', code:
+`@Composable
+fun TheHeart() {
+    var likes by remember { mutableIntStateOf(0) }
+    val squash = remember { Animatable(1f) }
+    val scope = rememberCoroutineScope()
+    Canvas(Modifier.size(170.dp).pointerInput(Unit) {
+        detectTapGestures {
+            likes++
+            scope.launch {
+                squash.snapTo(0.78f)
+                squash.animateTo(1f, spring(0.4f, 500f))
+            }
+        }
+    }) {
+        scale(1f + (1f - squash.value) * 0.45f, squash.value) {
+            drawHeart(); drawEyes(); drawMouth()
+        }
+    }
+    Text("$likes likes")
+}` },
+  ];
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const KW = /\b(fun|val|var|by|remember|if|else|return|true|false)\b/g;
+  const hl = line => {
+    let out = '', rest = line;
+    const tokens = [];
+    // strings first, so nothing inside them gets coloured twice
+    line.replace(/"[^"]*"/g, (m, i) => tokens.push([i, i + m.length, 'tk-s']));
+    const free = i => !tokens.some(([a, b]) => i >= a && i < b);
+    for (const [re, cls] of [[/@\w+/g, 'tk-a'], [KW, 'tk-k'], [/\b\d+(\.\d+)?f?\b/g, 'tk-n'], [/\b[A-Z]\w*(?=\s*[({])/g, 'tk-f'], [/\b[a-z]\w*(?=\s*[({])/g, 'tk-f']])
+      line.replace(re, (m, ...g) => { const i = g[g.length - 2]; if (free(i)) tokens.push([i, i + m.length, cls]); return m; });
+    tokens.sort((x, y) => x[0] - y[0]);
+    let pos = 0;
+    for (const [a, b, c] of tokens) { if (a < pos) continue; out += esc(line.slice(pos, a)) + `<span class="${c}">${esc(line.slice(a, b))}</span>`; pos = b; }
+    return out + esc(line.slice(pos));
+  };
+  const tabs = document.getElementById('tabs'), pre = document.getElementById('pre'), note = document.getElementById('note');
+  steps.forEach((s, i) => { const b = document.createElement('button'); b.innerHTML = `${i + 1} · ${s.t}<span class="bar2"></span>`; b.onclick = () => { show(i); pause(); }; tabs.appendChild(b); });
+  let cur = -1, timer = null, pausedUntil = 0;
+  const DUR = 7000;
+  tabs.style.setProperty('--dur', DUR + 'ms');
+  function show(i) {
+    const prev = cur >= 0 ? steps[cur].code.split('\n') : [];
+    cur = i; window.jkStep = i;
+    [...tabs.children].forEach((b, j) => { b.classList.toggle('on', j === i); const bar = b.querySelector('.bar2'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; });
+    const lines = steps[i].code.split('\n'); let k = 0;
+    pre.innerHTML = lines.map(l => { const isNew = !prev.includes(l); return `<span class="ln${isNew && prev.length ? ' new' : ''}" style="--k:${isNew ? k++ : 0}">${hl(l) || ' '}</span>`; }).join('');
+    note.textContent = steps[i].note;
+  }
+  const pause = () => { pausedUntil = performance.now() + 20000; tabs.classList.add('paused'); };
+  const tick = () => {
+    const now = performance.now();
+    if (now > pausedUntil) { tabs.classList.remove('paused'); show((cur + 1) % steps.length); }
+    timer = setTimeout(tick, DUR);
+  };
+  show(0);
+  // autoplay only while the section is on screen
+  new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting && !timer && !still) timer = setTimeout(tick, DUR);
+    if (!e.isIntersecting && timer) { clearTimeout(timer); timer = null; }
+  }), { threshold: .3 }).observe(document.getElementById('build'));
+  // tapping inside the phone means you're playing: hold the step
+  document.getElementById('phone-build').addEventListener('pointerdown', pause, true);
+
+  // ---------------------------------------------------------------- curriculum: the line fills as you scroll, modules light up
+  const mods = [
+    ['00', 'The Kotlin you need', 'Just enough of the language for the rest.', ['val & var', 'functions & lambdas', 'data classes', 'null safety']],
+    ['01', 'Your first composable', 'Functions that draw. Previews that update.', ['@Composable', '@Preview', 'Text', 'Image']],
+    ['02', 'Layouts', 'Put things next to, on top of, and inside each other.', ['Column', 'Row', 'Box', 'Spacer', 'Arrangement']],
+    ['03', 'Modifiers', 'Size, padding, colour and clicks. And why order matters.', ['size', 'padding', 'background', 'clickable', 'order']],
+    ['04', 'State', 'The idea that makes Compose click.', ['remember', 'mutableStateOf', 'recomposition', 'state hoisting']],
+    ['05', 'Lists', 'Scrolling lists that stay fast.', ['LazyColumn', 'items', 'keys', 'animateItem']],
+    ['06', 'Animation', 'Motion that feels physical.', ['animate*AsState', 'Animatable', 'spring()', 'gestures']],
+    ['07', 'Final project: the heart', 'From an empty project to the heart on this site.', ['Canvas', 'Path', 'pointerInput', 'putting it together'], true],
+  ];
+  const curr = document.getElementById('curr');
+  mods.forEach(([n, h, sub, ls, fin]) => {
+    const m = document.createElement('div'); m.className = 'mod' + (fin ? ' final' : ''); m.setAttribute('data-reveal', '');
+    m.innerHTML = `<span class="dot"></span><div class="card tilt"><div class="num">${n}</div><div><h3>${h}</h3><div class="sub">${sub}</div></div><span class="chev"></span><div class="lessons"><div><ul>${ls.map(l => `<li>${l}</li>`).join('')}</ul></div></div></div>`;
+    m.querySelector('.card').onclick = () => m.classList.toggle('open');
+    curr.appendChild(m);
+  });
+  const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io2.unobserve(e.target); } }), { threshold: .15 });
+  curr.querySelectorAll('[data-reveal]').forEach(el => io2.observe(el));
+  const lineFill = curr.querySelector('.line i');
+  const onScroll = () => {
+    const r = curr.getBoundingClientRect(), f = Math.max(0, Math.min(1, (innerHeight * .6 - r.top) / r.height));
+    lineFill.style.setProperty('--f', f.toFixed(4));
+    for (const m of curr.querySelectorAll('.mod')) m.classList.toggle('lit', m.getBoundingClientRect().top + 30 < innerHeight * .6);
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // ---------------------------------------------------------------- the tap box: squash on a spring, burst of little hearts
+  const box = document.getElementById('tapbox'), c = document.getElementById('tapc'), ctx = c.getContext('2d'), likesEl = document.getElementById('likes');
+  let likes = 0, sq = 1, sqv = 0, mouth = 0, parts = [], last = performance.now();
+  const tap = () => {
+    likes++; likesEl.textContent = likes + (likes === 1 ? ' like' : ' likes');
+    sq = .78; sqv = 0; mouth = 1;
+    const r = box.getBoundingClientRect();
+    for (let i = 0; i < 16; i++) { const a = -Math.PI / 2 + (Math.random() - .5) * Math.PI * 1.3, v = 260 + Math.random() * 260;
+      parts.push({ x: r.width / 2, y: r.height * .46, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, s: 10 + Math.random() * 14, h: Math.random() < .5, rot: Math.random() * 6 }); }
+  };
+  box.addEventListener('pointerdown', tap);
+  const draw = now => {
+    const dt = Math.min(.033, (now - last) / 1000); last = now;
+    const r = box.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    if (c.width !== Math.round(r.width * dpr)) { c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, r.width, r.height);
+    // spring back (stiffness 500, damping ratio 0.4), like the Compose version
+    const k = 500, cdamp = 2 * .4 * Math.sqrt(k); sqv += (k * (1 - sq) - cdamp * sqv) * dt; sq += sqv * dt;
+    mouth = Math.max(0, mouth - dt * 2.5);
+    parts = parts.filter(p => (p.life -= dt * 1.1) > 0);
+    for (const p of parts) {
+      p.vy += 700 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += dt * 3;
+      ctx.save(); ctx.globalAlpha = Math.max(0, p.life); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      if (p.h) { window.jkHeartPath(ctx, p.s * 1.6); ctx.fillStyle = '#8B5CFF'; ctx.fill(); } else { ctx.beginPath(); ctx.arc(0, 0, p.s * .25, 0, 7); ctx.fillStyle = '#F5F5F7'; ctx.fill(); }
+      ctx.restore();
+    }
+    const s = Math.min(r.width, r.height) * .42, mx2 = (window._mx ?? r.left + r.width / 2) - r.left - r.width / 2, my2 = (window._my ?? r.top) - r.top - r.height * .46, d = Math.hypot(mx2, my2) || 1;
+    window.jkDrawHeart(ctx, r.width / 2, r.height * .46, s, { squash: sq, mouth: mouth * .85, look: [mx2 / d * Math.min(1, d / 200), my2 / d * Math.min(1, d / 200)] });
+    requestAnimationFrame(draw);
+  };
+  addEventListener('mousemove', e => { window._mx = e.clientX; window._my = e.clientY; }, { passive: true });
+  requestAnimationFrame(draw);
+}
+</script>
+<div id="buddy" aria-hidden="true"></div>
+<div id="buddy-say" class="buddy-say" aria-live="polite"><span class="shown"></span><span class="rest"></span></div>
+<script src="composeApp.js"></script>
+</body>
+</html>
