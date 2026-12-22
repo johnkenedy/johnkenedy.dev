@@ -94,7 +94,7 @@
   const ok = typeof WebAssembly === 'object' && WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,95,1,120,0]));
   if (!ok) for (const b of document.querySelectorAll('.booting')) {
     b.textContent = "This browser can't run the demo. Try a recent Chrome, Firefox or Safari.";
-    b.style.cssText = 'padding:28px;text-align:center;color:#8E8E98;font-size:14px'; b.classList.remove('booting');
+    b.style.cssText = 'padding:28px;text-align:center;color:#A99F8C;font-size:14px'; b.classList.remove('booting');
   }
 
   // ---------------------------------------------------------------- little hearts drawn in canvases: they breathe, blink, follow the cursor,
@@ -113,23 +113,23 @@
   window.jkDrawHeart = function (ctx, x, y, s, o = {}) {
     const look = o.look || [0, 0], lid = o.lid || 0, mouth = o.mouth || 0, tilt = o.tilt || 0, sq = o.squash || 1;
     ctx.save(); ctx.translate(x, y + s * .42 * (1 - sq)); ctx.rotate(tilt); ctx.scale(1 + (1 - sq) * .45, sq);
-    if (o.glow !== false) { const gr = Math.min(s * 1.1, o.room || s * 1.1); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, gr); g.addColorStop(0, 'rgba(139,92,255,.32)'); g.addColorStop(1, 'rgba(139,92,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, gr, 0, 7); ctx.fill(); }
-    heartPath(ctx, s); ctx.fillStyle = '#8B5CFF'; ctx.fill();
+    if (o.glow !== false) { const gr = Math.min(s * 1.1, o.room || s * 1.1); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, gr); g.addColorStop(0, 'rgba(232,165,75,.32)'); g.addColorStop(1, 'rgba(232,165,75,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, gr, 0, 7); ctx.fill(); }
+    heartPath(ctx, s); ctx.fillStyle = '#E8A54B'; ctx.fill();
     const er = s * .105, pr = er * .5, tr = er - pr - 1;
     for (const side of [-1, 1]) {
       const ex = side * s * .2, ey = -s * .1;
-      ctx.beginPath(); ctx.arc(ex, ey, er, 0, 7); ctx.fillStyle = '#F5F5F7'; ctx.fill();
-      ctx.beginPath(); ctx.arc(ex + look[0] * tr, ey + look[1] * tr, pr, 0, 7); ctx.fillStyle = '#0A0A0C'; ctx.fill();
-      if (lid > .01) { ctx.save(); ctx.beginPath(); ctx.arc(ex, ey, er + .5, 0, 7); ctx.clip(); ctx.fillStyle = '#8B5CFF'; ctx.fillRect(ex - er - 1, ey - er - 1, er * 2 + 2, (er * 2 + 2) * lid); ctx.restore(); }
-      if (lid > .8) { ctx.beginPath(); ctx.moveTo(ex - er * .85, ey + er * .1); ctx.bezierCurveTo(ex - er * .4, ey + er * .65, ex + er * .4, ey + er * .65, ex + er * .85, ey + er * .1); ctx.strokeStyle = `rgba(245,245,247,${(lid - .8) / .2})`; ctx.lineWidth = s * .024; ctx.lineCap = 'round'; ctx.stroke(); }
+      ctx.beginPath(); ctx.arc(ex, ey, er, 0, 7); ctx.fillStyle = '#F1E6CF'; ctx.fill();
+      ctx.beginPath(); ctx.arc(ex + look[0] * tr, ey + look[1] * tr, pr, 0, 7); ctx.fillStyle = '#0E0B10'; ctx.fill();
+      if (lid > .01) { ctx.save(); ctx.beginPath(); ctx.arc(ex, ey, er + .5, 0, 7); ctx.clip(); ctx.fillStyle = '#E8A54B'; ctx.fillRect(ex - er - 1, ey - er - 1, er * 2 + 2, (er * 2 + 2) * lid); ctx.restore(); }
+      if (lid > .8) { ctx.beginPath(); ctx.moveTo(ex - er * .85, ey + er * .1); ctx.bezierCurveTo(ex - er * .4, ey + er * .65, ex + er * .4, ey + er * .65, ex + er * .85, ey + er * .1); ctx.strokeStyle = `rgba(241,230,207,${(lid - .8) / .2})`; ctx.lineWidth = s * .024; ctx.lineCap = 'round'; ctx.stroke(); }
     }
     const my = s * .085, mw = s * .13;
     if (mouth < .06) {
       ctx.beginPath(); ctx.moveTo(-mw * .55, my - s * .005); ctx.bezierCurveTo(-mw * .25, my + s * .045, mw * .25, my + s * .045, mw * .55, my - s * .005);
-      ctx.strokeStyle = '#F5F5F7'; ctx.lineWidth = s * .022; ctx.lineCap = 'round'; ctx.stroke();
+      ctx.strokeStyle = '#F1E6CF'; ctx.lineWidth = s * .022; ctx.lineCap = 'round'; ctx.stroke();
     } else {
       const mh = s * (.03 + .095 * mouth), mwid = mw * (1 - .25 * mouth);
-      ctx.save(); ctx.beginPath(); ctx.ellipse(0, my + mh * .35, mwid, mh, 0, 0, 7); ctx.fillStyle = '#1A0F2E'; ctx.fill(); ctx.clip();
+      ctx.save(); ctx.beginPath(); ctx.ellipse(0, my + mh * .35, mwid, mh, 0, 0, 7); ctx.fillStyle = '#2A1A12'; ctx.fill(); ctx.clip();
       ctx.beginPath(); ctx.arc(0, my + mh * 1.15, mwid * .75, 0, 7); ctx.fillStyle = '#FF7399'; ctx.fill(); ctx.restore();
     }
     ctx.restore();

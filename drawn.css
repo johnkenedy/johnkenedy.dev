@@ -1,0 +1,145 @@
+/* The drawn edition: BriefBook's night-library paper, inked lines that boil like hand animation,
+   and an owl instead of the heart. Loaded after each page's own styles; "html body" wins over them. */
+@font-face { font-family: Fraunces; src: url(fonts/fraunces-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Fraunces; src: url(fonts/fraunces-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Caveat; src: url(fonts/caveat-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: Caveat; src: url(fonts/caveat-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+:root { --bg: #0E0B10; --ink: #F1E6CF; --muted: #A99F8C; --line: rgba(241,230,207,.12); --accent: #E8A54B; --accent2: #F3C27A; --amber: #E8A54B; --paper: #1A1410; }
+html body { background: var(--bg); color: var(--ink); }
+html body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
+  background: radial-gradient(700px 520px at 88% 6%, rgba(232,165,75,.14), transparent 70%), radial-gradient(800px 600px at 0% 70%, rgba(232,165,75,.10), transparent 70%); }
+html body .room { background:
+    radial-gradient(520px circle at var(--mx) var(--my), rgba(232,165,75,.07), transparent 65%),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.6) 100%); }
+html body .grid-bg { display: none; }
+html body .bar.scrolled { background: rgba(14,11,16,.72); }
+html body .menu-panel { background: rgba(14,11,16,.9); }
+
+/* inked outlines, drawn by a span the script adds; the element's own border steps aside */
+.inkline { position: absolute; inset: 1px; border: 1.6px solid rgba(241,230,207,.72); border-radius: inherit; filter: url(#jk-boil); pointer-events: none; z-index: 1; }
+.inkline.faint { border-color: rgba(241,230,207,.32); }
+html body .inked { border-color: transparent !important; }
+
+/* type: Fraunces headings, Caveat for the notes in the margin */
+html body h2.sig .s2, html body .sig .s2 { font-family: Fraunces, Georgia, serif; font-weight: 700; text-transform: none; letter-spacing: -.01em; font-size: 1.25em; }
+html body h2.sig .s2 i, html body .sig .s2 i { margin-left: 0; }
+html body h3, html body .band h2, html body .stop h3, html body .proj h3 { font-family: Fraunces, Georgia, serif; font-weight: 700; letter-spacing: -.01em; }
+html body .lede b, html body p b { color: var(--ink); }
+html body .link, html body .hand { font-family: Caveat, cursive; font-size: 1.35em; font-weight: 500; color: var(--ink); }
+html body .link:hover { color: var(--amber); }
+
+/* buttons: paper or violet ink */
+html body .btn { background: var(--ink); color: #1A1410; box-shadow: 0 10px 30px rgba(232,165,75,.12); }
+html body .btn:hover { background: #fff6e4; box-shadow: 0 14px 40px rgba(232,165,75,.25); }
+html body .btn.violet { background: var(--accent); color: #fff; }
+
+/* cards and bands: paper scraps on the night desk */
+html body .card { background: linear-gradient(180deg, rgba(241,230,207,.05), rgba(241,230,207,.02)); }
+html body .band { background: radial-gradient(600px 300px at 85% 0%, rgba(232,165,75,.18), transparent 70%), rgba(241,230,207,.03); }
+html body .pill { background: rgba(232,165,75,.10); }
+html body .pill::before { background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+html body .marquee code { border-color: var(--line); }
+html body .faq summary .plus { border-color: rgba(241,230,207,.3); }
+
+/* the BriefBook note in the hero: dark paper, so the owl stays visible on it */
+.note-play { position: relative; display: inline-flex; align-items: center; gap: 14px; margin-top: 30px; padding: 12px 18px 12px 12px; border-radius: 14px;
+  background: var(--paper); color: var(--ink); text-decoration: none; transform: rotate(-2deg); transition: transform .4s cubic-bezier(.2,.8,.2,1); max-width: 340px; }
+.note-play:hover { transform: rotate(0deg) translateY(-3px); }
+.note-play svg.mark { flex: none; width: 58px; height: 41px; }
+.note-play b { display: block; font: 700 18px/1.1 Fraunces, Georgia, serif; }
+.note-play span.h { display: block; font: 500 19px/1.1 Caveat, cursive; color: var(--amber); }
+.note-play .tape { position: absolute; left: 50%; top: -9px; width: 64px; height: 16px; margin-left: -32px; background: rgba(241,230,207,.22); transform: rotate(3deg); }
+
+/* doodles that live on top of the portrait */
+.doodles { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: visible; }
+.doodles .d { position: absolute; color: var(--ink); filter: url(#jk-boil); }
+.doodles .scrawl { font: 500 26px/1 Caveat, cursive; color: var(--ink); opacity: .85; white-space: nowrap; }
+.doodles .tw { animation: tw 2.6s ease-in-out infinite; }
+@keyframes tw { 50% { opacity: .25; transform: scale(.8); } }
+.doodles .plane { position: absolute; left: 0; top: 0; width: 46px; offset-path: path("M -60 420 C 220 260, 420 520, 700 300 S 1100 120, 1400 260"); offset-rotate: auto; animation: fly 14s linear infinite; }
+@keyframes fly { from { offset-distance: 0%; opacity: 0 } 6% { opacity: 1 } 90% { opacity: 1 } to { offset-distance: 100%; opacity: 0 } }
+.doodles .trail { stroke-dasharray: 6 10; animation: dash 1.2s linear infinite; }
+@keyframes dash { to { stroke-dashoffset: -32; } }
+
+@media (prefers-reduced-motion: reduce) { .doodles .tw, .doodles .plane, .doodles .trail { animation: none; } .doodles .plane { display: none; } }
+@media (max-width: 860px) { .doodles .hide-sm { display: none; } .note-play { margin-left: auto; margin-right: auto; } }
+
+html body h2.sig .s2, html body .sig .s2 { display: inline-block; }
+html body h2.sig .s2::first-letter, html body .sig .s2::first-letter { text-transform: uppercase; }
+
+/* the owl's speech: a scrap of dark paper with inked edges and handwriting */
+html body .buddy-say { background: #1A1410; border: 1.6px solid rgba(241,230,207,.7); color: #F1E6CF; font: 600 19px/1.15 Caveat, cursive; padding: 8px 13px; border-radius: 16px; filter: url(#jk-boil-soft); }
+html body .buddy-say::after { background: #1A1410; border-color: rgba(241,230,207,.7); }
+html body .buddy-say.side { font-size: 18px; }
+
+
+/* ---------- round two: everything drawn ---------- */
+.inkline.dash { border-style: dashed; }
+html body .btn.violet { color: #1A1410; }
+
+/* menu, brand and footer: hand lettering that boils */
+html body header nav > a { font: 500 21px/1 Caveat, cursive; color: var(--muted); filter: url(#jk-boil-soft); }
+html body header nav > a:hover, html body header nav > a.on { color: var(--ink); }
+html body header nav > a.on::after { width: 34px; height: 8px; margin-left: -17px; bottom: -12px; border-radius: 0; box-shadow: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 8'%3E%3Cpath d='M2 5c8-4 18-4 30-1' fill='none' stroke='%23E8A54B' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+html body .brand, html body h1.name, html body h1.big { filter: url(#jk-boil-soft); }
+html body .menu-panel a { font: 600 26px/1 Caveat, cursive; letter-spacing: .02em; text-transform: none; filter: url(#jk-boil-soft); }
+html body .menu-panel .mail { font: 500 20px/1.3 Caveat, cursive; }
+html body .foot, html body footer.contact .foot { font-family: Caveat, cursive; font-size: 20px; }
+html body .foot a, html body .foot span { filter: url(#jk-boil-soft); }
+html body .foot { border-top: 0; position: relative; }
+html body .foot::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6C120 2 260 8 380 4S560 3 598 6' fill='none' stroke='%23F1E6CF' stroke-opacity='.35' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; filter: url(#jk-boil); }
+
+/* section titles: a painted stroke under the word */
+html body .sig .s2 { position: relative; }
+html body .sig .s2::after { content: ""; position: absolute; left: -2%; right: 6%; bottom: -.18em; height: .32em; pointer-events: none; filter: url(#jk-boil);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M3 10C50 4 120 3 197 8' fill='none' stroke='%23E8A54B' stroke-width='5' stroke-linecap='round' opacity='.85'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+html body .sig .s1 { filter: url(#jk-boil-soft); }
+
+/* phones: drawn devices on the desk */
+html body .device .front { background: #1A1410; box-shadow: 0 30px 80px -30px rgba(0,0,0,.9); }
+html body .device .slice { background: #2A2018; }
+html body .device .back { background: linear-gradient(135deg, #3A2C22, #1A1410 60%); box-shadow: none; }
+html body .screen { background: #0E0B10; }
+html body .screen > .island { background: #0E0B10; box-shadow: inset 0 0 0 1.4px rgba(241,230,207,.5); }
+html body .ghost { border-color: transparent; color: var(--muted); }
+html body .spec, html body .reach .ic, html body .code, html body .tapbox { border-color: transparent; }
+html body .chips code, html body .tags span, html body .marquee code, html body .mod .lessons li { filter: url(#jk-boil-soft); border-color: rgba(241,230,207,.3); }
+
+/* mentoring: the chat on paper */
+html body .msg.me { background: #F1E6CF; color: #1A1410; }
+html body .msg.you { background: rgba(241,230,207,.06); }
+html body .msg.typing { background: #F1E6CF; }
+html body .msg.typing i { background: #1A1410; }
+html body .msg { filter: url(#jk-boil-soft); }
+html body .track .ico { background: transparent; border-color: transparent; }
+html body .track .ico svg, html body .track li::before { filter: url(#jk-boil); }
+html body .seg button, html body .plan .stepc, html body .plan .n, html body .chat .composer { border-color: transparent; }
+html body .road svg.path { filter: url(#jk-boil); }
+
+/* résumé: the career line is a drawn line */
+html body .line .rail, html body .line .fill, html body .stop::before { filter: url(#jk-boil); }
+html body .line .fill { box-shadow: none; }
+html body .now { filter: url(#jk-boil-soft); }
+
+/* course */
+html body .orbit .ellipse { border-color: rgba(241,230,207,.3); filter: url(#jk-boil); }
+html body .mod .dot, html body .mod .chev, html body .whos .emoji { filter: url(#jk-boil); }
+
+/* name and hero titles: a hand-lettered first word over painted caps */
+html body h1 .first, html body h1.big .first { font: 700 calc(var(--s) * 2.3)/1 Caveat, cursive; color: #E8A54B; opacity: .55; top: calc(var(--s) * -1.25); left: calc(var(--s) * -.1); transform: rotate(-6deg); filter: url(#jk-boil); }
+html body h1 .last { font-family: Fraunces, Georgia, serif; font-weight: 700; letter-spacing: .14em; filter: url(#jk-boil-soft); }
+html body h1.big .last { letter-spacing: .1em; }
+html body h1 .last i { margin-left: -.1em; }
+html body h1 .last::after { content: ""; position: absolute; left: 0; right: 8%; bottom: -.24em; height: .22em; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9C60 3 170 4 297 7' fill='none' stroke='%23E8A54B' stroke-width='4' stroke-linecap='round' opacity='.8'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+html body .brand .b1 { z-index: 0; font: 700 40px/1 Caveat, cursive; color: #E8A54B; opacity: .42; top: -18px; left: -8px; transform: rotate(-7deg); }
+html body .brand .b2 { z-index: 1; }
+html body .brand .b2 { font: 700 15px/1 Fraunces, Georgia, serif; letter-spacing: .28em; }
+html body .brand .b2 i { margin-left: -.25em; }
+html body .sig .s1 { font: 700 2.4em/1 Caveat, cursive; color: #E8A54B; opacity: .4; top: -.55em; }
+html body .paper { background: #F1E6CF; filter: url(#jk-boil-soft); }
+
+html body .device .front > .inkline { inset: 3px; border-radius: inherit; }
