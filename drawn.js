@@ -52,7 +52,7 @@
     var flap = still ? 0 : scrollBeat();
     ctx.save();
     // leans toward the cursor (the drawings can't move their eyes), squashes on taps, rises while it flaps
-    ctx.translate(x + look[0] * s * .07, y + look[1] * s * .04 + s * .42 * (1 - sq) - (flap > .08 ? Math.abs(Math.sin(now / 90)) * s * .1 * flap : 0));
+    ctx.translate(x + look[0] * s * .07, y + look[1] * s * .04 + s * .42 * (1 - sq) - (flap > .45 ? Math.abs(Math.sin(now / 90)) * s * .1 * flap : 0));
     ctx.rotate(tilt + look[0] * .06);
     ctx.scale(1 + (1 - sq) * .45, sq);
     if (o.glow !== false) {
@@ -60,7 +60,7 @@
       g.addColorStop(0, 'rgba(232,165,75,.26)'); g.addColorStop(1, 'rgba(232,165,75,0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, gr, 0, 7); ctx.fill();
     }
-    var key = flap > .08 ? flapCycle[Math.floor(now / 70) % 4]
+    var key = flap > .45 ? flapCycle[Math.floor(now / 70) % 4]
       : lid > .95 && o.asleep ? 'sleep'
       : lid > .4 ? 'blink2'
       : mouth > .2 ? (Math.floor(now / 140) % 2 ? 'talk' : 'talk-shut')
