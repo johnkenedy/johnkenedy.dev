@@ -172,3 +172,6 @@ html body .buddy-say.aside { transform-origin: 0 100%; }
 html body .buddy-say.aside::after { left: -7px; right: auto; top: auto; bottom: 12px; margin: 0; border: 0; border-left: 1.6px solid rgba(241,230,207,.7); border-bottom: 1.6px solid rgba(241,230,207,.7); }
 html body .buddy-say.aside.toleft { transform-origin: 100% 100%; }
 html body .buddy-say.aside.toleft::after { left: auto; right: -7px; border-left: 0; border-bottom: 0; border-right: 1.6px solid rgba(241,230,207,.7); border-top: 1.6px solid rgba(241,230,207,.7); }
+/* branches growing in from the page edge, for Jowl to land on */
+img.branch { position: absolute; z-index: 1; pointer-events: none; filter: drop-shadow(0 8px 14px rgba(0,0,0,.5)); }
+img.branch.flip { transform: scaleX(-1); }

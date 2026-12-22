@@ -72,3 +72,27 @@
     ctx.restore();
   };
 })();
+
+// Branches: drawn branches growing in from the page edge above each section title, for Jowl to land on.
+// The buddy finds them by data-perch="branch" and stands on data-tipx / data-tipy (fractions of the image).
+(function () {
+  var art = { a: { src: 'img/branch-a.webp', ratio: 498 / 922, tipx: .755, tipy: .279 }, b: { src: 'img/branch-b.webp', ratio: 336 / 774, tipx: .755, tipy: .312 } };
+  function place() {
+    document.querySelectorAll('img.branch').forEach(function (e) { e.remove(); });
+    if (innerWidth < 980) return;
+    var heads = document.querySelectorAll('.sec-head, .contact .grid'), wrap = document.querySelector('.wrap');
+    var gutter = wrap ? Math.max(0, (innerWidth - wrap.getBoundingClientRect().width) / 2) : 120;
+    heads.forEach(function (hd, i) {
+      var k = i % 2 ? 'b' : 'a', a = art[k], right = i % 2 === 0;
+      var w = Math.round(Math.min(340, gutter + 150)), h = w * a.ratio;
+      var r = hd.getBoundingClientRect(), tipY = r.top + scrollY - 70;
+      var img = new Image(); img.src = a.src; img.alt = ''; img.className = 'branch' + (right ? ' flip' : '');
+      img.setAttribute('aria-hidden', 'true'); img.dataset.perch = 'branch';
+      img.dataset.tipx = String(right ? 1 - a.tipx : a.tipx); img.dataset.tipy = String(a.tipy);
+      img.style.cssText = 'width:' + w + 'px;top:' + Math.round(tipY - a.tipy * h) + 'px;' + (right ? 'right:0' : 'left:0');
+      document.body.appendChild(img);
+    });
+  }
+  addEventListener('load', place);
+  var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(place, 200); });
+})();
