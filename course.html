@@ -235,23 +235,29 @@ jkPresent(document.getElementById('presBand'), document.getElementById('notesBan
   // ---------------------------------------------------------------- orbit: chips circle the heart, passing in front and behind it
   const ring = document.getElementById('ring'), orbit = document.getElementById('orbit');
   const chips = [...ring.querySelectorAll('.chip')];
-  let a0 = 0, tiltX = 0, tiltY = 0;
+  let a0 = 0, tiltX = 0, tiltY = 0, shown = true, raf = 0;
+  // the orbit turns only while it's on screen, and the depth order and blur are written only when they change
+  const was = chips.map(() => ({ z: '', f: '' }));
   const spin = () => {
+    raf = 0;
+    if (!shown) return;
+    raf = requestAnimationFrame(spin);
     const w = orbit.clientWidth, rx = Math.min(300, w * .46), ry = rx * .32, rot = -12 * Math.PI / 180;
     chips.forEach((c, i) => {
       const a = a0 + i / chips.length * Math.PI * 2, z = Math.sin(a);
       let x = Math.cos(a) * rx, y = z * ry;
       const X = x * Math.cos(rot) - y * Math.sin(rot), Y = x * Math.sin(rot) + y * Math.cos(rot);
       const k = .72 + .38 * (z + 1) / 2;
-      c.style.transform = `translate(-50%, -50%) translate3d(${X + tiltY * 18 * z}px, ${Y + tiltX * 12}px, ${z * 140}px) scale(${k})`;   // real depth: in front of the heart, or behind it
+      c.style.transform = `translate(-50%, -50%) translate3d(${(X + tiltY * 18 * z).toFixed(1)}px, ${(Y + tiltX * 12).toFixed(1)}px, ${(z * 140).toFixed(1)}px) scale(${k.toFixed(3)})`;   // real depth: in front of the owl, or behind it
       c.style.opacity = (.35 + .65 * (z + 1) / 2).toFixed(2);
-      c.style.zIndex = z > 0 ? 6 : 4;
-      c.style.filter = z < -.2 ? `blur(${(-z - .2) * 2.2}px)` : 'none';
+      const zi = z > 0 ? '6' : '4', f = z < -.2 ? `blur(${((-z - .2) * 2.2).toFixed(2)}px)` : 'none';
+      if (zi !== was[i].z) { c.style.zIndex = zi; was[i].z = zi; }
+      if (f !== was[i].f) { c.style.filter = f; was[i].f = f; }
     });
     if (!still) a0 += .0032;
-    requestAnimationFrame(spin);
   };
-  spin();
+  new IntersectionObserver(es => { shown = es[0].isIntersecting; if (shown && !raf) raf = requestAnimationFrame(spin); }).observe(orbit);
+  raf = requestAnimationFrame(spin);
   if (!touch) addEventListener('mousemove', e => { tiltY = (e.clientX / innerWidth - .5) * 2; tiltX = (e.clientY / innerHeight - .5) * 2; ring.style.transform = `rotateX(${tiltX * -6}deg) rotateY(${tiltY * 8}deg)`; }, { passive: true });
 
   // ---------------------------------------------------------------- build along: code tabs drive the phone (window.jkStep)

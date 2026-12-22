@@ -51,16 +51,14 @@
   .contact h2.sig .s2 { letter-spacing: .3em; }
 </style>
 <style>
-  #buddy { position: fixed; left: 0; top: 0; width: 300px; height: 300px; z-index: 40; opacity: 0; will-change: transform; }
+  #buddy { position: fixed; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; overflow: hidden; }   /* Compose runs Jowl's logic here; he is drawn by #jowl */
   #buddy, #buddy * { pointer-events: none !important; }
-  #buddy { mix-blend-mode: lighten; }
   .buddy-say { position: fixed; left: 0; top: 0; z-index: 41; max-width: 260px; padding: 8px 12px; border-radius: 14px; pointer-events: none; opacity: 0;
                background: #1A1410; border: 1px solid rgba(232,165,75,.45); color: #F1E6CF; font: 500 13px/1.35 Inter, sans-serif; transform-origin: 50% 100%; will-change: transform, opacity; }
   .buddy-say .rest { visibility: hidden; }
   .buddy-say::after { content: ""; position: absolute; left: var(--tail, 50%); bottom: -7px; width: 12px; height: 12px; margin-left: -6px; background: #1A1410;
                       border-right: 1px solid rgba(232,165,75,.45); border-bottom: 1px solid rgba(232,165,75,.45); transform: rotate(45deg); }
   @media (max-width: 860px), (hover: none) {
-    #buddy { width: 200px; height: 200px; }
     .buddy-say.side { max-width: min(230px, calc(100vw - 96px)); padding: 7px 11px; font-size: 12.5px; transform-origin: 100% 50%; }
     .buddy-say.side::after { left: auto; right: -7px; top: 50%; bottom: auto; margin: -6px 0 0 0; border-bottom: 0; border-top: 1px solid rgba(232,165,75,.45); }
     .buddy-say.side.flip { transform-origin: 0 50%; }
@@ -307,11 +305,11 @@
       <div class="slot" data-i="0" aria-hidden="true"><div class="ghost"><div><b>01</b><span>First phone<br>ships with video 1</span></div></div></div>
       <div class="slot" data-i="1" aria-hidden="true"><div class="ghost"><div><b>02</b><span>Next phone<br>ships with video 2</span></div></div></div>
       <div class="slot" data-i="2" aria-hidden="true"><div class="ghost"><div><b>03</b><span>Then this one<br>ships with video 3</span></div></div></div>
-      <div class="slot" data-i="3" aria-hidden="true"><div class="ghost"><div><b>04</b><span>The reading RPG,<br>redesigned on stream</span></div></div></div>
+      <div class="slot" data-i="3" aria-hidden="true"><div class="ghost"><div><b>04</b><span>The reading RPG,<br>redesigned on video</span></div></div></div>
     </div>
     <button type="button" class="ring-nav next" aria-label="Next phone">&#8250;</button>
   </div>
-  <div class="ring-dots"><button type="button" aria-label="Show phone 01: What does suspend compile to?" data-i="0"></button><button type="button" aria-label="Show phone 02: Structured concurrency" data-i="1"></button><button type="button" aria-label="Show phone 03: Picked in the study lives" data-i="2"></button><button type="button" aria-label="Show phone 04: BriefBook, rebuilt live" data-i="3"></button></div>
+  <div class="ring-dots"><button type="button" aria-label="Show phone 01: What does suspend compile to?" data-i="0"></button><button type="button" aria-label="Show phone 02: Structured concurrency" data-i="1"></button><button type="button" aria-label="Show phone 03: Picked in the study lives" data-i="2"></button><button type="button" aria-label="Show phone 04: BriefBook, rebuilt on video" data-i="3"></button></div>
   <div class="ring-caps" aria-live="polite">
     <div class="cap" data-i="0">
       <div class="meta"><b>01</b><span>Coroutines</span></div>
@@ -328,14 +326,14 @@
     <div class="cap" data-i="2">
       <div class="meta"><b>03</b><span>Next up</span></div>
       <h3>Picked in the study lives</h3>
-      <p>The topic comes out of the weekly study lives. Ideas are welcome in the comments.</p>
+      <p>The topic comes out of the study lives. Ideas are welcome in the comments.</p>
       <div class="links"><span>Coming later</span></div>
     </div>
     <div class="cap" data-i="3">
-      <div class="meta"><b>04</b><span>Study lives</span></div>
-      <h3>BriefBook, rebuilt live</h3>
-      <p>My book-summary RPG gets its drawn redesign in the weekly study lives, one screen at a time.</p>
-      <div class="links"><a href="https://play.google.com/store/apps/details?id=com.mybriefbook.app" target="_blank" rel="noopener">On Google Play</a><a href="https://www.youtube.com/@johnkenedy" target="_blank" rel="noopener">Watch the lives</a></div>
+      <div class="meta"><b>04</b><span>On video</span></div>
+      <h3>BriefBook, rebuilt on video</h3>
+      <p>My book-summary RPG gets its drawn redesign in recorded videos, one screen at a time.</p>
+      <div class="links"><a href="https://play.google.com/store/apps/details?id=com.mybriefbook.app" target="_blank" rel="noopener">On Google Play</a><a href="https://www.youtube.com/@johnkenedy" target="_blank" rel="noopener">Watch the videos</a></div>
     </div>
   </div>
 </section>
@@ -483,7 +481,7 @@
     if (touch || still) { d.style.setProperty('--ry', (+d.dataset.ry * .45) + 'deg'); d.style.setProperty('--rx', '2deg'); }
   }
 
-  let mx = innerWidth / 2, my = innerHeight / 3, queued = false, booted = false;
+  let mx = innerWidth / 2, my = innerHeight / 3, queued = false, booted = false, lightX = -1, lightY = -1;
   // Compose measures each screen when it mounts; keep phones flat until every screen has mounted.
   const screens = [...document.querySelectorAll('.screen > div[id]')];
   const waitMounted = () => screens.every(el => el.shadowRoot || el.childElementCount)
@@ -499,8 +497,7 @@
   });
   const frame = () => {
     queued = false;
-    room.style.setProperty('--mx', mx + 'px');
-    room.style.setProperty('--my', my + 'px');
+    if (mx !== lightX || my !== lightY) { lightX = mx; lightY = my; room.style.setProperty('--mx', mx + 'px'); room.style.setProperty('--my', my + 'px'); }
     if (touch || still || !booted) return;
     for (const d of devices) {
       const r = d.getBoundingClientRect();

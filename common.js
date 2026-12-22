@@ -103,18 +103,23 @@
   const hearts = [...document.querySelectorAll('canvas.jkheart')].map((c, i) => ({ c, ctx: c.getContext('2d'), seed: i * 1.7, blinkAt: 1 + Math.random() * 3, talk: 0,
     lx: 0, ly: 0, sel: c.dataset.talk ? document.querySelectorAll(c.dataset.talk) : [] }));
   for (const h of hearts) for (const el of h.sel) { el.addEventListener('mouseenter', () => h.hover = true); el.addEventListener('mouseleave', () => h.hover = false); }
+  // the canvas can be bigger than the owl, to leave room for open wings: 1.75 times for one that flies (data-fly),
+  // or data-room times. His warm glow is the canvas' own background, painted once instead of every frame.
+  for (const h of hearts) {
+    h.room = 'fly' in h.c.dataset ? 1.75 : +h.c.dataset.room || 1;
+    h.c.style.background = `radial-gradient(circle closest-side, rgba(232,165,75,.26), rgba(232,165,75,0) ${Math.min(100, 110 / h.room).toFixed(0)}%)`;
+  }
   const t0 = performance.now();
   const loop = now => {
     const t = (now - t0) / 1000;
     for (const h of hearts) {
       const r = h.c.getBoundingClientRect();
       if (r.bottom < -50 || r.top > innerHeight + 50) continue;
-      const dpr = Math.min(2, devicePixelRatio || 1), W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
+      const s = Math.min(r.width, r.height) * .5 / h.room, cx = r.width / 2, cy = r.height / 2 + Math.sin(t * 2.2 + h.seed) * s * .03;
+      // his drawings are 520 px wide and drawn 3.5 s wide: past that many device pixels a sharper canvas shows nothing more
+      const dpr = Math.min(2, devicePixelRatio || 1, Math.max(1, 650 / (3.5 * s))), W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
       if (h.c.width !== W || h.c.height !== H) { h.c.width = W; h.c.height = H; }
       const ctx = h.ctx; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, r.width, r.height);
-      // the canvas can be bigger than the owl, to leave room for open wings: 1.75 times for one that flies (data-fly),
-      // or data-room times
-      const s = Math.min(r.width, r.height) * .5 / ('fly' in h.c.dataset ? 1.75 : +h.c.dataset.room || 1), cx = r.width / 2, cy = r.height / 2 + Math.sin(t * 2.2 + h.seed) * s * .03;
       // eyes follow the cursor (or look where data-look says)
       let tx, ty;
       if (h.c.dataset.look) [tx, ty] = h.c.dataset.look.split(',').map(Number);
@@ -136,7 +141,7 @@
         if (t < h.waveUntil && !h.hover) pose = Math.floor(t / .26) % 2 ? 'wave2' : 'wave';
         if (h.hopAt && t - h.hopAt < .45) hop = Math.sin((t - h.hopAt) / .45 * Math.PI) * s * .12;
       }
-      window.jkDrawHeart(ctx, cx, cy - hop, s, { face: h.face || 1, pose, look: [h.lx, h.ly], lid, mouth: chatter * h.talk, tilt: Math.sin(t * .9 + h.seed) * .05, room: Math.min(r.width, r.height) / 2 - 2, fly: 'fly' in h.c.dataset });
+      window.jkDrawHeart(ctx, cx, cy - hop, s, { face: h.face || 1, pose, look: [h.lx, h.ly], lid, mouth: chatter * h.talk, tilt: Math.sin(t * .9 + h.seed) * .05, glow: false, fly: 'fly' in h.c.dataset });
     }
     tiltPhones();
     requestAnimationFrame(loop);

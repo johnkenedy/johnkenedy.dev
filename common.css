@@ -159,7 +159,7 @@ h1.big .first { animation: sigIn 1.3s cubic-bezier(.3,.7,.3,1) backwards .05s; }
 .floor { position: absolute; bottom: 18px; left: 50%; width: 300px; height: 46px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.85), transparent), radial-gradient(closest-side, rgba(232,165,75,.18), transparent); filter: blur(6px); }
 
 /* the heart that walks the page */
-#buddy { position: fixed; left: 0; top: 0; width: 300px; height: 300px; z-index: 40; opacity: 0; will-change: transform; mix-blend-mode: lighten; }
+#buddy { position: fixed; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; overflow: hidden; }   /* Compose runs Jowl's logic here; he is drawn by #jowl */
 #buddy, #buddy * { pointer-events: none !important; }
 .buddy-say { position: fixed; left: 0; top: 0; z-index: 41; max-width: 260px; padding: 8px 12px; border-radius: 14px; pointer-events: none; opacity: 0; background: #1A1410; border: 1px solid rgba(232,165,75,.45); color: #F1E6CF; font: 500 13px/1.35 Inter, sans-serif; transform-origin: 50% 100%; will-change: transform, opacity; }
 .buddy-say .rest { visibility: hidden; }
@@ -194,7 +194,6 @@ h1.big .first { animation: sigIn 1.3s cubic-bezier(.3,.7,.3,1) backwards .05s; }
 @media (min-width: 861px) { .menu-panel { display: none; } }
 
 @media (max-width: 860px), (hover: none) {
-  #buddy { width: 200px; height: 200px; }
   .buddy-say.side { max-width: min(230px, calc(100vw - 96px)); padding: 7px 11px; font-size: 12.5px; transform-origin: 100% 50%; }
   .buddy-say.side::after { left: auto; right: -7px; top: 50%; bottom: auto; margin: -6px 0 0 0; border-bottom: 0; border-top: 1px solid rgba(232,165,75,.45); }
   .buddy-say.side.flip { transform-origin: 0 50%; }

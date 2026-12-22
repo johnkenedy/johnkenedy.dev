@@ -15,7 +15,13 @@
     '<animate attributeName="seed" values="4;8;2;6" dur="0.52s" repeatCount="indefinite" calcMode="discrete"/></feTurbulence>' +
     '<feDisplacementMap in="SourceGraphic" scale="1.3"/></filter>';
   document.body.prepend(svg);
-  if (still && svg.pauseAnimations) svg.pauseAnimations();
+  // the noise rests while the tab is hidden: each change of it makes Chrome redraw every element that uses it
+  function boil() {
+    if (!svg.pauseAnimations) return;
+    if (still || document.hidden) svg.pauseAnimations(); else svg.unpauseAnimations();
+  }
+  boil();
+  document.addEventListener('visibilitychange', boil);
 
   // Chrome prepares a drawing only the first time it is shown, and until it's ready it can paint the new drawing
   // over the old one (two owls at once). Every drawing of the walking Jowl is prepared up front; the buddy waits
