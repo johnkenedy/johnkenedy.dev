@@ -162,3 +162,31 @@
   };
   requestAnimationFrame(loop);
 }
+
+/* small-screen menu, built from the header's own links */
+(function () {
+  var bar = document.getElementById('bar'); if (!bar) return;
+  var nav = bar.querySelector('header nav'); if (!nav || nav.querySelector('.menu-btn')) return;
+  var btn = document.createElement('button');
+  btn.className = 'menu-btn'; btn.type = 'button'; btn.setAttribute('aria-label', 'Menu'); btn.setAttribute('aria-expanded', 'false');
+  btn.innerHTML = '<span></span><span></span>';
+  nav.appendChild(btn);
+  var panel = document.createElement('div'); panel.className = 'menu-panel'; panel.id = 'menu-panel';
+  var links = nav.querySelectorAll(':scope > a');
+  links.forEach(function (a, i) {
+    var c = document.createElement('a'); c.href = a.getAttribute('href'); c.textContent = a.textContent;
+    if (a.classList.contains('on')) c.className = 'on';
+    c.style.transitionDelay = (0.05 + i * 0.05) + 's';
+    panel.appendChild(c);
+  });
+  var m = document.createElement('a'); m.className = 'mail'; m.href = 'mailto:john@johnkenedy.dev';
+  m.innerHTML = 'Or write to <b>john@johnkenedy.dev</b>'; m.style.transitionDelay = (0.05 + links.length * 0.05) + 's';
+  panel.appendChild(m);
+  bar.appendChild(panel);
+  function set(open) { bar.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); set(!bar.classList.contains('menu-open')); });
+  panel.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('click', function (e) { if (!bar.contains(e.target)) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  window.addEventListener('resize', function () { if (innerWidth > 860) set(false); });
+})();

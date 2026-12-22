@@ -165,3 +165,29 @@ h1.big .first { animation: sigIn 1.6s cubic-bezier(.2,.8,.2,1) backwards .05s; }
 .buddy-say::after { content: ""; position: absolute; left: var(--tail, 50%); bottom: -7px; width: 12px; height: 12px; margin-left: -6px; background: #18161E; border-right: 1px solid rgba(139,92,255,.45); border-bottom: 1px solid rgba(139,92,255,.45); transform: rotate(45deg); }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } [data-reveal] { opacity: 1; transform: none; filter: none; } }
+
+/* small-screen menu: a button that turns into an X and a glass panel with the pages */
+.menu-btn { display: none; position: relative; width: 36px; height: 36px; margin-left: 6px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.02); cursor: pointer; padding: 0; color: var(--ink); }
+.menu-btn span { position: absolute; left: 10px; right: 10px; height: 1.5px; border-radius: 2px; background: currentColor; transition: transform .35s cubic-bezier(.2,.8,.2,1), top .35s cubic-bezier(.2,.8,.2,1), width .35s; }
+.menu-btn span:nth-child(1) { top: 13px; }
+.menu-btn span:nth-child(2) { top: 21px; right: 14px; }
+.menu-open .menu-btn { border-color: rgba(139,92,255,.6); box-shadow: 0 0 14px rgba(139,92,255,.35); }
+.menu-open .menu-btn span:nth-child(1) { top: 17px; transform: rotate(45deg); }
+.menu-open .menu-btn span:nth-child(2) { top: 17px; right: 10px; transform: rotate(-45deg); }
+.menu-panel { position: fixed; left: 0; right: 0; top: 76px; z-index: 19; padding: 10px 24px 28px; background: rgba(7,7,8,.86); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); border-bottom: 1px solid var(--line);
+  opacity: 0; transform: translateY(-10px); pointer-events: none; transition: opacity .3s, transform .35s cubic-bezier(.2,.8,.2,1); }
+.menu-open .menu-panel { opacity: 1; transform: none; pointer-events: auto; }
+.menu-panel a { display: flex; align-items: center; justify-content: space-between; padding: 16px 2px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink);
+  font: 500 15px/1 Inter, sans-serif; text-transform: uppercase; letter-spacing: .32em; opacity: 0; transform: translateX(-12px); transition: opacity .35s, transform .45s cubic-bezier(.2,.8,.2,1), color .2s; }
+.menu-panel a::after { content: "\2192"; letter-spacing: 0; color: var(--muted); transition: transform .25s, color .25s; }
+.menu-panel a:hover::after, .menu-panel a:active::after { transform: translateX(4px); color: var(--accent); }
+.menu-panel a.on { color: #fff; }
+.menu-panel a.on::before { content: ""; width: 6px; height: 6px; margin-right: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); order: -1; }
+.menu-panel a.on { justify-content: flex-start; }
+.menu-panel a.on::after { margin-left: auto; }
+.menu-open .menu-panel a { opacity: 1; transform: none; }
+.menu-panel .mail { margin-top: 18px; display: block; border: 0; padding: 0; font: 400 14px/1.4 Inter, sans-serif; text-transform: none; letter-spacing: 0; color: var(--muted); }
+.menu-panel .mail::after { content: none; }
+.menu-panel .mail b { color: var(--ink); font-weight: 500; }
+@media (max-width: 860px) { .menu-btn { display: inline-block; } }
+@media (min-width: 861px) { .menu-panel { display: none; } }

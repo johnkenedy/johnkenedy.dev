@@ -80,6 +80,31 @@
   header nav .icons a:hover { border-color: rgba(255,255,255,.2); }
   header nav svg { width: 17px; height: 17px; fill: currentColor; }
   @media (max-width: 860px) { header nav > a { display: none; } }
+/* small-screen menu: a button that turns into an X and a glass panel with the pages */
+.menu-btn { display: none; position: relative; width: 36px; height: 36px; margin-left: 6px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.02); cursor: pointer; padding: 0; color: var(--ink); }
+.menu-btn span { position: absolute; left: 10px; right: 10px; height: 1.5px; border-radius: 2px; background: currentColor; transition: transform .35s cubic-bezier(.2,.8,.2,1), top .35s cubic-bezier(.2,.8,.2,1), width .35s; }
+.menu-btn span:nth-child(1) { top: 13px; }
+.menu-btn span:nth-child(2) { top: 21px; right: 14px; }
+.menu-open .menu-btn { border-color: rgba(139,92,255,.6); box-shadow: 0 0 14px rgba(139,92,255,.35); }
+.menu-open .menu-btn span:nth-child(1) { top: 17px; transform: rotate(45deg); }
+.menu-open .menu-btn span:nth-child(2) { top: 17px; right: 10px; transform: rotate(-45deg); }
+.menu-panel { position: fixed; left: 0; right: 0; top: 76px; z-index: 19; padding: 10px 24px 28px; background: rgba(7,7,8,.86); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); border-bottom: 1px solid var(--line);
+  opacity: 0; transform: translateY(-10px); pointer-events: none; transition: opacity .3s, transform .35s cubic-bezier(.2,.8,.2,1); }
+.menu-open .menu-panel { opacity: 1; transform: none; pointer-events: auto; }
+.menu-panel a { display: flex; align-items: center; justify-content: space-between; padding: 16px 2px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink);
+  font: 500 15px/1 Inter, sans-serif; text-transform: uppercase; letter-spacing: .32em; opacity: 0; transform: translateX(-12px); transition: opacity .35s, transform .45s cubic-bezier(.2,.8,.2,1), color .2s; }
+.menu-panel a::after { content: "\2192"; letter-spacing: 0; color: var(--muted); transition: transform .25s, color .25s; }
+.menu-panel a:hover::after, .menu-panel a:active::after { transform: translateX(4px); color: var(--accent); }
+.menu-panel a.on { color: #fff; }
+.menu-panel a.on::before { content: ""; width: 6px; height: 6px; margin-right: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); order: -1; }
+.menu-panel a.on { justify-content: flex-start; }
+.menu-panel a.on::after { margin-left: auto; }
+.menu-open .menu-panel a { opacity: 1; transform: none; }
+.menu-panel .mail { margin-top: 18px; display: block; border: 0; padding: 0; font: 400 14px/1.4 Inter, sans-serif; text-transform: none; letter-spacing: 0; color: var(--muted); }
+.menu-panel .mail::after { content: none; }
+.menu-panel .mail b { color: var(--ink); font-weight: 500; }
+@media (max-width: 860px) { .menu-btn { display: inline-block; } }
+@media (min-width: 861px) { .menu-panel { display: none; } }
 </style>
 <div class="bar" id="bar">
 <header class="wrap">
@@ -409,5 +434,34 @@
 <div id="buddy" aria-hidden="true"></div>
 <div id="buddy-say" class="buddy-say" aria-live="polite"><span class="shown"></span><span class="rest"></span></div>
 <script src="composeApp.js"></script>
+<script>
+/* small-screen menu, built from the header's own links */
+(function () {
+  var bar = document.getElementById('bar'); if (!bar) return;
+  var nav = bar.querySelector('header nav'); if (!nav || nav.querySelector('.menu-btn')) return;
+  var btn = document.createElement('button');
+  btn.className = 'menu-btn'; btn.type = 'button'; btn.setAttribute('aria-label', 'Menu'); btn.setAttribute('aria-expanded', 'false');
+  btn.innerHTML = '<span></span><span></span>';
+  nav.appendChild(btn);
+  var panel = document.createElement('div'); panel.className = 'menu-panel'; panel.id = 'menu-panel';
+  var links = nav.querySelectorAll(':scope > a');
+  links.forEach(function (a, i) {
+    var c = document.createElement('a'); c.href = a.getAttribute('href'); c.textContent = a.textContent;
+    if (a.classList.contains('on')) c.className = 'on';
+    c.style.transitionDelay = (0.05 + i * 0.05) + 's';
+    panel.appendChild(c);
+  });
+  var m = document.createElement('a'); m.className = 'mail'; m.href = 'mailto:john@johnkenedy.dev';
+  m.innerHTML = 'Or write to <b>john@johnkenedy.dev</b>'; m.style.transitionDelay = (0.05 + links.length * 0.05) + 's';
+  panel.appendChild(m);
+  bar.appendChild(panel);
+  function set(open) { bar.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); set(!bar.classList.contains('menu-open')); });
+  panel.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('click', function (e) { if (!bar.contains(e.target)) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  window.addEventListener('resize', function () { if (innerWidth > 860) set(false); });
+})();
+</script>
 </body>
 </html>
