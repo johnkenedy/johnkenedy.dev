@@ -190,3 +190,9 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
   window.addEventListener('resize', function () { if (innerWidth > 860) set(false); });
 })();
+
+// links to other sites open in a new tab, so the visitor keeps this page; covers links added by script too
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="http"]');
+  if (a && a.host !== location.host && !a.target) { a.target = '_blank'; a.rel = 'noopener'; }
+}, true);
