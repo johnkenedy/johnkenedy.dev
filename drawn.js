@@ -41,10 +41,10 @@
   }, { passive: true });
   function scrollBeat() { return sb * Math.max(0, 1 - (performance.now() - sbAt) / 500); }
 
-  // Jowl's head, for every small canvas that used to hold a heart; same signature as before.
+  // Jowl, as the same paper sticker that walks the page, in every small canvas that used to hold a heart; same signature as before.
   // The drawings are swapped by state (blink, talk, asleep) and the canvas adds the bob, tilt and glow.
   var heads = {};
-  ['head', 'head-blink', 'head-talk', 'head-sleep'].forEach(function (n) { var im = new Image(); im.src = 'img/jowl/' + n + '.webp'; heads[n] = im; });
+  ['idle', 'blink2', 'talk', 'sleep'].forEach(function (n) { var im = new Image(); im.src = 'img/jowl/' + n + '.webp'; heads[n] = im; });
   window.jkDrawHeart = function (ctx, x, y, s, o) {
     o = o || {};
     var lid = o.lid || 0, mouth = o.mouth || 0, tilt = o.tilt || 0;
@@ -56,10 +56,11 @@
     }
     var flap = scrollBeat();
     if (flap > .05 && !still) ctx.translate(0, -Math.abs(Math.sin(performance.now() / 70)) * s * .08 * flap);
-    var key = lid > .95 && o.asleep ? 'head-sleep' : lid > .4 ? 'head-blink' : mouth > .2 ? 'head-talk' : 'head';
-    var im = heads[key].complete && heads[key].naturalWidth ? heads[key] : heads.head;
-    var d = s * 1.7;
-    if (im.complete && im.naturalWidth) ctx.drawImage(im, -d / 2, -d / 2, d, d);
+    var key = lid > .95 && o.asleep ? 'sleep' : lid > .4 ? 'blink2' : mouth > .2 ? 'talk' : 'idle';
+    var im = heads[key].complete && heads[key].naturalWidth ? heads[key] : heads.idle;
+    // frames are 780 x 600 with the face at (390, 250); the owl body fills about a third of the width
+    var w = s * 3.5, h = w * 600 / 780;
+    if (im.complete && im.naturalWidth) ctx.drawImage(im, -w / 2, -h * 250 / 600 - s * .05, w, h);
     ctx.restore();
   };
 })();
