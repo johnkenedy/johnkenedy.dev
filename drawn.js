@@ -33,6 +33,14 @@
     list.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1 && n.matches(targets)) ink(n); }); });
   }).observe(document.body, { childList: true, subtree: true });
 
+  // scrolling the page makes every owl flap along, fading out once it stops
+  var sb = 0, sbAt = 0, lastY = window.scrollY, lastT = performance.now();
+  addEventListener('scroll', function () {
+    var t = performance.now(), v = Math.abs(window.scrollY - lastY) / Math.max(1, t - lastT) * 1000;
+    lastY = window.scrollY; lastT = t; sb = Math.min(1, v / 1200); sbAt = t;
+  }, { passive: true });
+  function scrollBeat() { return sb * Math.max(0, 1 - (performance.now() - sbAt) / 500); }
+
   // the owl, for every small canvas that used to hold a heart; same signature as before
   function jitter(seed, i, amt) {
     var a = Math.sin(i * 12.9898 + seed * 78.233) * 43758.5453, b = Math.sin(i * 39.346 + seed * 11.135) * 24634.6345;
@@ -55,7 +63,7 @@
     // the owl that travels along a path flaps while it moves, not only while pointed at
     var cv = ctx.canvas, mv = cv._lp ? Math.hypot(cv.offsetLeft - cv._lp[0], cv.offsetTop - cv._lp[1]) : 0;
     cv._lp = [cv.offsetLeft, cv.offsetTop]; cv._mv = (cv._mv || 0) * .85 + Math.min(mv, 20) * .15;
-    var beat = Math.max(Math.min(1, mouth * 1.6), Math.min(1, cv._mv / 1.5));
+    var beat = Math.max(Math.min(1, mouth * 1.6), Math.min(1, cv._mv / 1.5), scrollBeat());
     var flap = beat > .05 ? (Math.sin(performance.now() / 70) + 1) / 2 * beat : 0;
     ctx.translate(0, -flap * s * .06);
     // feet

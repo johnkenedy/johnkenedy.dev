@@ -11,7 +11,7 @@
 <style>
   /* ---------- hero: Compose keywords orbit the heart ---------- */
   .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 30px; align-items: center; min-height: min(860px, calc(100vh - 76px)); padding-top: 10px; padding-bottom: 50px; }
-  .hero .copy > * { animation: rise .9s cubic-bezier(.2,.8,.2,1) backwards; }
+  .hero .copy > * { animation: rise .8s cubic-bezier(.3,.7,.3,1) backwards; }
   .hero .copy > :nth-child(3) { animation-delay: .35s; } .hero .copy > :nth-child(4) { animation-delay: .45s; } .hero .copy > :nth-child(5) { animation-delay: .55s; }
   @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
   .orbit { position: relative; height: 560px; perspective: 900px; animation: arrive 1.4s cubic-bezier(.2,.8,.2,1) .2s backwards; }
@@ -32,7 +32,7 @@
   .build { display: grid; grid-template-columns: minmax(0, 1.15fr) auto; gap: 50px; align-items: center; }
   .code { border-radius: 22px; border: 1px solid var(--line); background: #0D0C11; overflow: hidden; box-shadow: 0 40px 100px -40px rgba(232,165,75,.4); }
   .code .tabs { display: flex; gap: 4px; padding: 10px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.02); overflow-x: auto; }
-  .code .tabs button { position: relative; appearance: none; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 14px; background: transparent; color: var(--muted); font: 500 14px/1 Inter, sans-serif; white-space: nowrap; overflow: hidden; transition: color .2s, background .2s; }
+  .code .tabs button { position: relative; appearance: none; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 14px; background: transparent; color: var(--muted); font: 500 14px/1 Inter, sans-serif; white-space: nowrap; flex: none; overflow: hidden; transition: color .2s, background .2s; }
   .code .tabs button:hover { color: var(--ink); }
   .code .tabs button.on { color: var(--ink); background: rgba(232,165,75,.16); }
   .code .tabs button .bar2 { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }

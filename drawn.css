@@ -63,7 +63,7 @@ html body .faq summary .plus { border-color: rgba(241,230,207,.3); }
 @keyframes dash { to { stroke-dashoffset: -32; } }
 
 @media (prefers-reduced-motion: reduce) { .doodles .tw, .doodles .plane, .doodles .trail { animation: none; } .doodles .plane { display: none; } }
-@media (max-width: 860px) { .doodles .hide-sm { display: none; } .note-play { margin-left: auto; margin-right: auto; } }
+@media (max-width: 860px), (max-width: 1100px) and (orientation: portrait) { .doodles .hide-sm { display: none; } .note-play { margin-left: auto; margin-right: auto; } }
 
 html body h2.sig .s2, html body .sig .s2 { display: inline-block; }
 html body h2.sig .s2::first-letter, html body .sig .s2::first-letter { text-transform: uppercase; }
@@ -130,9 +130,9 @@ html body .mod .dot, html body .mod .chev, html body .whos .emoji { filter: url(
 
 /* name and hero titles: a hand-lettered first word over painted caps */
 html body h1 .first, html body h1.big .first { font: 700 calc(var(--s) * 2.3)/1 Caveat, cursive; color: #E8A54B; opacity: .55; top: calc(var(--s) * -1.25); left: calc(var(--s) * -.1); transform: rotate(-6deg); filter: url(#jk-boil); }
-html body h1 .last { font-family: Fraunces, Georgia, serif; font-weight: 700; letter-spacing: .14em; filter: url(#jk-boil-soft); }
+html body h1 .last, html body h1.big .last { font-family: Fraunces, Georgia, serif; font-weight: 700; letter-spacing: .14em; filter: url(#jk-boil-soft); }
 html body h1.big .last { letter-spacing: .1em; }
-html body h1 .last i { margin-left: -.1em; }
+html body h1 .last i, html body h1.big .last i { margin-left: -.1em; }
 html body h1 .last::after { content: ""; position: absolute; left: 0; right: 8%; bottom: -.24em; height: .22em; pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9C60 3 170 4 297 7' fill='none' stroke='%23E8A54B' stroke-width='4' stroke-linecap='round' opacity='.8'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
 html body .brand .b1 { z-index: 0; font: 700 40px/1 Caveat, cursive; color: #E8A54B; opacity: .42; top: -18px; left: -8px; transform: rotate(-7deg); }
@@ -143,3 +143,19 @@ html body .sig .s1 { font: 700 2.4em/1 Caveat, cursive; color: #E8A54B; opacity:
 html body .paper { background: #F1E6CF; filter: url(#jk-boil-soft); }
 
 html body .device .front > .inkline { inset: 3px; border-radius: inherit; }
+
+/* the contact title in the drawn serif, and allowed to wrap on narrow screens */
+html body .contact h2.sig .s2 { letter-spacing: -.01em; }
+/* the hand-lettered word sits above the caps on small screens, where they'd otherwise pile up */
+@media (max-width: 860px) {
+  html body .contact h2.sig { white-space: normal; }
+  html body h1.big { margin-top: calc(var(--s) * 2.2); }
+  html body h1.big .first { top: calc(var(--s) * -1.95); }
+}
+/* phones and portrait tablets: the photo blends with "lighten", so any warm glow behind it tints the face */
+@media (max-width: 860px), (max-width: 1100px) and (orientation: portrait) {
+  html body::before { background: radial-gradient(800px 600px at 0% 90%, rgba(232,165,75,.10), transparent 70%); }
+  html body .room { background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.6) 100%); }
+}
+/* the drawn caps are narrower than the old spaced ones: keep the title on its own line, under the pill */
+html body h1.big { display: block; width: fit-content; }
