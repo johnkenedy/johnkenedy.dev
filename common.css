@@ -191,3 +191,11 @@ h1.big .first { animation: sigIn 1.6s cubic-bezier(.2,.8,.2,1) backwards .05s; }
 .menu-panel .mail b { color: var(--ink); font-weight: 500; }
 @media (max-width: 860px) { .menu-btn { display: inline-block; } }
 @media (min-width: 861px) { .menu-panel { display: none; } }
+
+@media (max-width: 860px), (hover: none) {
+  #buddy { width: 200px; height: 200px; }
+  .buddy-say.side { max-width: min(230px, calc(100vw - 96px)); padding: 7px 11px; font-size: 12.5px; transform-origin: 100% 50%; }
+  .buddy-say.side::after { left: auto; right: -7px; top: 50%; bottom: auto; margin: -6px 0 0 0; border-bottom: 0; border-top: 1px solid rgba(139,92,255,.45); }
+  .buddy-say.side.flip { transform-origin: 0 50%; }
+  .buddy-say.side.flip::after { right: auto; left: -7px; border-top: 0; border-right: 0; border-bottom: 1px solid rgba(139,92,255,.45); border-left: 1px solid rgba(139,92,255,.45); }
+}
