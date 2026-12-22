@@ -40,6 +40,10 @@
   .paper-wrap .o1 { width: 280px; height: 280px; right: 0; top: -30px; background: rgba(232,165,75,.32); animation: orb 9s ease-in-out infinite; }
   .paper-wrap .o2 { width: 200px; height: 200px; left: 10px; bottom: -20px; background: rgba(243,194,122,.16); animation: orb 11s ease-in-out infinite reverse; }
   @keyframes orb { 50% { transform: translate(30px, 40px) scale(1.15); } }
+
+  .hero .jk-pres { left: -16%; bottom: -10%; width: 62%; }
+  .hero .jk-notes { left: 44%; bottom: 25%; }
+  @media (max-width: 900px) { .hero .jk-pres { left: -6%; width: 46%; } .hero .jk-notes { left: 38%; bottom: 24%; width: 170px; } }
   @media (max-width: 900px) { .hero { grid-template-columns: 1fr; min-height: 0; } .paper-wrap { margin: 10px 0 20px; } .paper { width: min(220px, 62vw); padding: 18px; } .paper .nm { font-size: 14px; } }
 
   /* ---------- stack lens ---------- */
@@ -59,7 +63,7 @@
   .line .rail, .line .fill { position: absolute; left: 22px; top: 8px; bottom: 8px; width: 2px; border-radius: 2px; }
   .line .rail { background: var(--line); }
   .line .fill { bottom: auto; height: 0; background: linear-gradient(180deg, var(--accent2), var(--accent)); box-shadow: 0 0 14px var(--accent); }
-  .line canvas.rider { position: absolute; left: 23px; top: 0; width: 46px; height: 46px; margin: -23px 0 0 -23px; z-index: 2; pointer-events: none; }
+  .line canvas.rider { position: absolute; left: 23px; top: 0; width: 84px; height: 84px; margin: -42px 0 0 -42px; z-index: 2; pointer-events: none; }
   .stop { position: relative; padding-bottom: 56px; transition: opacity .45s, filter .45s; }
   .stop::before { content: ""; position: absolute; left: -48px; top: 10px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid rgba(255,255,255,.25); transition: border-color .4s, box-shadow .4s, background .4s; }
   .stop.lit::before { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 6px rgba(232,165,75,.18), 0 0 16px var(--accent); }
@@ -137,7 +141,7 @@
     <h1 class="big"><span class="first">Résumé</span><span class="last">Six years<i>.</i></span></h1>
     <p class="lede">Senior Android engineer. <b>Kotlin and Jetpack Compose for apps used by millions</b>, in banking, insurance and now airlines, with a soft spot for observability, tests and clean architecture.</p>
     <div class="cta">
-      <a class="btn violet" href="files/John-Kenedy-Resume.pdf" download data-hover-say="Two pages. No fluff.|Fresh off the press."><svg viewBox="0 0 24 24"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>Download PDF</a>
+      <a class="btn violet" href="files/John-Kenedy-Resume.pdf" download data-hover-say="Two pages. No fluff.|Fresh off the press."><svg class="bold" viewBox="0 0 24 24"><path d="M12 3.5v11.5M6.5 10l5.5 5.5 5.5-5.5M4.5 20.5h15"/></svg>Download PDF</a>
       <a class="link" href="files/John-Kenedy-Resume.pdf" target="_blank" rel="noopener">Open in a new tab ↗</a>
     </div>
     <div class="facts">
@@ -158,6 +162,8 @@
       <span class="shine"></span>
       <span class="stamp"><svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14zM5 5h6v2H6v11h11v-5h2v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>Open PDF</span>
     </a>
+    <div class="jk-pres" id="presHero" role="img" aria-label="Jowl, the owl, presenting the résumé"></div>
+    <div class="jk-notes" id="notesHero" aria-live="polite"></div>
   </div>
 </section>
 
@@ -185,7 +191,7 @@
 
   <div class="line" id="line">
     <span class="rail"></span><span class="fill" id="fill"></span>
-    <canvas class="jkheart rider" id="rider"></canvas>
+    <canvas class="jkheart rider" id="rider" data-fly></canvas>
 
     <article class="stop" data-k="kotlin java compose arch obs ci test di" data-name="NTT DATA · Itaú">
       <div class="when">11/2021 — 09/2025</div>
@@ -231,7 +237,7 @@
   </div>
 </section>
 
-<section class="wrap section" id="projects" data-say="He builds things after work too.|BriefBook has owls. Lots of owls.">
+<section class="wrap section" id="projects" data-say="He builds things after work too.|BriefBook has owls. I'm the founder.">
   <div class="sec-head" data-reveal>
     <h2 class="sig"><span class="s1">Projects</span><span class="s2">On the side<i>.</i></span></h2>
     <p>Apps built alone, end to end: design, code, backend and the store.</p>
@@ -304,10 +310,11 @@
     <h2>Want the paper version?</h2>
     <p>Two pages, everything above and a bit more. Or just say hi on LinkedIn.</p>
     <div class="cta">
-      <a class="btn violet" href="files/John-Kenedy-Resume.pdf" download><svg viewBox="0 0 24 24"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>Download PDF</a>
+      <a class="btn violet" href="files/John-Kenedy-Resume.pdf" download><svg class="bold" viewBox="0 0 24 24"><path d="M12 3.5v11.5M6.5 10l5.5 5.5 5.5-5.5M4.5 20.5h15"/></svg>Download PDF</a>
       <a class="link" href="mailto:john@johnkenedy.dev">john@johnkenedy.dev</a>
     </div>
-    <canvas class="jkheart"></canvas>
+    <div class="jk-pres" id="presBand" role="img" aria-label="Jowl, the owl, next to the PDF download"></div>
+    <div class="jk-notes left-of" id="notesBand" aria-live="polite"></div>
   </div>
 
   <footer class="foot">
@@ -317,8 +324,14 @@
 </section>
 </main>
 
-<script src="common.js"></script>
 <script src="drawn.js"></script>
+<script src="common.js"></script>
+<script>
+jkPresent(document.getElementById('presHero'), document.getElementById('notesHero'),
+  ['Two pages. No fluff.', 'Six years. I counted.', 'Millions of users. Zero owl complaints.', 'Banking, insurance, now airlines.', 'Tap the paper. It\'s the real PDF.', 'Kotlin first. Coffee second.']);
+jkPresent(document.getElementById('presBand'), document.getElementById('notesBand'),
+  ['The PDF has my approval.', 'Two pages. Prints nicely.', 'Or LinkedIn. He answers.', 'Email works too. I checked.', 'Download it. I\'ll know.']);
+</script>
 <script>
 {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -12,7 +12,7 @@
 
 :root { color-scheme: dark; --bg: #0E0B10; --ink: #F1E6CF; --muted: #A99F8C; --line: rgba(255,255,255,.08); --accent: #E8A54B; --accent2: #F3C27A; --mx: 50vw; --my: 30vh; }
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; }
+html.smooth { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 a { color: inherit; }
 .wrap { max-width: 1240px; margin: 0 auto; padding-left: 28px; padding-right: 28px; }
@@ -81,6 +81,7 @@ h1.big .first { animation: sigIn 1.3s cubic-bezier(.3,.7,.3,1) backwards .05s; }
   box-shadow: 0 10px 30px rgba(255,255,255,.08); transition: background .2s, box-shadow .3s; will-change: transform; }
 .btn:hover { background: #fff; box-shadow: 0 14px 40px rgba(232,165,75,.35); }
 .btn svg { width: 18px; height: 18px; fill: currentColor; }
+.btn svg.bold { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .btn.violet { background: var(--accent); color: #fff; box-shadow: 0 10px 34px rgba(232,165,75,.35); }
 .btn.violet:hover { background: #F0B565; }
 .link { color: var(--muted); text-decoration: none; font-weight: 500; transition: color .2s; }
@@ -128,8 +129,7 @@ h1.big .first { animation: sigIn 1.3s cubic-bezier(.3,.7,.3,1) backwards .05s; }
   background: radial-gradient(600px 300px at 85% 0%, rgba(232,165,75,.25), transparent 70%), linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01)); }
 .band h2 { font: 800 clamp(30px, 4vw, 52px)/1.05 "Inter Display", Inter, sans-serif; letter-spacing: -.03em; margin: 0 0 14px; max-width: 14em; }
 .band p { color: var(--muted); margin: 0 0 30px; max-width: 32em; font-size: 18px; }
-.band canvas.jkheart { position: absolute; right: 40px; bottom: -20px; width: 260px; height: 260px; }
-@media (max-width: 760px) { .band { padding: 44px 26px 200px; } .band canvas.jkheart { right: 50%; margin-right: -110px; width: 220px; height: 220px; } }
+@media (max-width: 760px) { .band { padding: 44px 26px 200px; } }
 
 /* footer */
 .foot { padding: 60px 0 34px; margin-top: 90px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; color: var(--muted); font-size: 14px; }

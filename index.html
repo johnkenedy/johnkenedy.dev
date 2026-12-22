@@ -20,7 +20,7 @@
 
   :root { color-scheme: dark; --bg: #0E0B10; --ink: #F1E6CF; --muted: #A99F8C; --line: rgba(255,255,255,.08); --accent: #E8A54B; --mx: 50vw; --my: 30vh; }
   * { box-sizing: border-box; min-width: 0; }
-  html { scroll-behavior: smooth; }
+  html.smooth { scroll-behavior: smooth; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
   a { color: inherit; }
   .wrap { max-width: 1240px; margin: 0 auto; padding-left: 28px; padding-right: 28px; }
@@ -256,11 +256,11 @@
 </section>
 
 <style>
-  .work { padding-top: 110px; padding-bottom: 40px; }
+  .work { padding-top: 84px; padding-bottom: 40px; }
   .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 18px; }
   h2 { font: 800 clamp(36px, 4.8vw, 58px)/1 "Inter Display", Inter, sans-serif; letter-spacing: -.04em; margin: 0; }
   .sec-head p { color: var(--muted); margin: 0; max-width: 25em; }
-  .ring-wrap { --w: 230px; --h: 460px; --r: 560px; position: relative; height: calc(var(--h) + 70px); perspective: 1600px; perspective-origin: 50% 40%;
+  .ring-wrap { --w: 230px; --h: 460px; --r: 560px; position: relative; height: calc(var(--h) + 40px); perspective: 1600px; perspective-origin: 50% 40%;
                touch-action: pan-y; user-select: none; cursor: grab; outline: none; }
   .ring-wrap.dragging { cursor: grabbing; }
   .ring { position: absolute; left: 50%; top: 20px; width: var(--w); height: var(--h); margin-left: calc(var(--w) / -2); transform-style: preserve-3d; }
@@ -272,31 +272,27 @@
   .slot .ghost b { display: block; font: 800 60px/1 "Inter Display", Inter, sans-serif; color: rgba(255,255,255,.14); letter-spacing: -.04em; margin-bottom: 10px; }
   .slot .ghost span { font-size: 14px; line-height: 1.45; }
   .slot .ghost > div { transition: opacity .4s; }
-  .slot .ghost .live { display: inline-block; margin-top: 12px; font-size: 13px; color: var(--accent); }
   .slot.on .ghost b { color: rgba(241,230,207,.55); }
-  .slot .ghost canvas { display: block; margin: 0 auto 6px; }
   .ring-nav { position: absolute; top: calc(20px + var(--h) / 2); width: 46px; height: 46px; margin-top: -23px; border-radius: 50%; z-index: 3;
               background: rgba(14,11,16,.7); color: var(--ink); border: 1px solid var(--line); font: 600 20px/1 Inter, sans-serif; cursor: pointer; }
   .ring-nav:hover { background: rgba(241,230,207,.1); }
   .ring-nav.prev { left: 6%; } .ring-nav.next { right: 6%; }
-  .ring-dots { display: flex; justify-content: center; gap: 10px; margin: 6px 0 26px; }
+  .ring-dots { display: flex; justify-content: center; gap: 10px; margin: 4px 0 18px; }
   .ring-dots button { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 0; background: rgba(241,230,207,.22); cursor: pointer; transition: background .3s, transform .3s; }
   .ring-dots button[aria-current="true"] { background: var(--accent); transform: scale(1.3); }
-  .ring-specs { display: grid; justify-items: center; }
-  .ring-specs .spec { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .45s, transform .45s, visibility .45s; }
-  .ring-specs .spec.on { opacity: 1; visibility: visible; transform: none; }
-  .spec { display: flex; flex-direction: column; width: 100%; max-width: 420px; padding: 22px 22px 20px; border-radius: 20px; background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.015)); border: 1px solid var(--line); }
-  .spec .tag { font: 500 13px/1 Inter, sans-serif; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 12px; }
-  .spec .tag b { font: 700 13px/1 "JetBrains Mono", monospace; color: var(--ink); }
-  .spec h3 { font-size: 20px; line-height: 1.25; margin: 0 0 8px; letter-spacing: -.015em; }
-  .spec p { color: var(--muted); margin: 0 0 16px; font-size: 15px; line-height: 1.55; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
-  .chips code { font: 12px/1 "JetBrains Mono", monospace; color: var(--ink); padding: 7px 9px; border-radius: 8px; background: rgba(255,255,255,.05); border: 1px solid var(--line); }
-  .spec .links { display: flex; gap: 18px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 500; }
-  .spec .links a { color: var(--ink); text-decoration: none; }
-  .spec .links a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
-  .spec .links span { color: var(--muted); }
-  .spec .links .soon { color: var(--accent); }
+  /* what the phone in front is, in a few lines under the dots; the old caption fades out before the new one comes in */
+  .ring-caps { display: grid; justify-items: center; text-align: center; }
+  .ring-caps .cap { grid-area: 1 / 1; max-width: 560px; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .25s, transform .25s, visibility 0s .25s; }
+  .ring-caps .cap.on { opacity: 1; visibility: visible; transform: none; transition: opacity .35s .25s, transform .35s .25s, visibility 0s .25s; }
+  .cap .meta { display: flex; justify-content: center; gap: 10px; font: 500 13px/1 Inter, sans-serif; color: var(--muted); margin-bottom: 10px; }
+  .cap .meta b { font: 700 13px/1 "JetBrains Mono", monospace; color: var(--accent); }
+  .cap h3 { font-size: 22px; line-height: 1.25; margin: 0 0 6px; letter-spacing: -.015em; }
+  .cap p { color: var(--muted); margin: 0 0 12px; font-size: 15px; line-height: 1.5; }
+  .cap .links { display: flex; justify-content: center; gap: 18px; font-size: 14px; font-weight: 500; }
+  .cap .links a { color: var(--ink); text-decoration: underline; text-decoration-color: rgba(241,230,207,.3); text-underline-offset: 4px; }
+  .cap .links a:hover { color: #fff; text-decoration-color: currentColor; }
+  .cap .links span { color: var(--muted); }
+  .cap .links .soon { color: var(--accent); }
   @media (max-width: 760px) { .ring-wrap { --w: 168px; --h: 336px; --r: 300px; } .ring-nav { display: none; } .slot .ghost { border-radius: 30px; } .slot .ghost b { font-size: 44px; } .slot .ghost span { font-size: 12.5px; } }
   @media (prefers-reduced-motion: reduce) { .slot.anim { transition: none; } }
 </style>
@@ -308,54 +304,45 @@
   <div class="ring-wrap" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Phones in the showroom">
     <button type="button" class="ring-nav prev" aria-label="Previous phone">&#8249;</button>
     <div class="ring">
-      <div class="slot" data-i="0" aria-hidden="true"><div class="ghost"><div><b>01</b><span>Live at the top of the page. Tap the heart.</span><br><span class="live">&#9679; Running now</span></div></div></div>
-      <div class="slot" data-i="1" aria-hidden="true"><div class="ghost"><div><b>02</b><span>First phone<br>ships with video 1</span></div></div></div>
-      <div class="slot" data-i="2" aria-hidden="true"><div class="ghost"><div><b>03</b><span>Next phone<br>ships with video 2</span></div></div></div>
-      <div class="slot" data-i="3" aria-hidden="true"><div class="ghost"><div><b>04</b><span>Then this one<br>ships with video 3</span></div></div></div>
-      <div class="slot" data-i="4" aria-hidden="true"><div class="ghost"><div><b>05</b><span>The reading RPG,<br>redesigned on stream</span></div></div></div>
+      <div class="slot" data-i="0" aria-hidden="true"><div class="ghost"><div><b>01</b><span>First phone<br>ships with video 1</span></div></div></div>
+      <div class="slot" data-i="1" aria-hidden="true"><div class="ghost"><div><b>02</b><span>Next phone<br>ships with video 2</span></div></div></div>
+      <div class="slot" data-i="2" aria-hidden="true"><div class="ghost"><div><b>03</b><span>Then this one<br>ships with video 3</span></div></div></div>
+      <div class="slot" data-i="3" aria-hidden="true"><div class="ghost"><div><b>04</b><span>The reading RPG,<br>redesigned on stream</span></div></div></div>
     </div>
     <button type="button" class="ring-nav next" aria-label="Next phone">&#8250;</button>
   </div>
-  <div class="ring-dots"><button type="button" aria-label="Show phone 01: Like" data-i="0"></button><button type="button" aria-label="Show phone 02: What does suspend compile to?" data-i="1"></button><button type="button" aria-label="Show phone 03: Structured concurrency" data-i="2"></button><button type="button" aria-label="Show phone 04: Picked in the study lives" data-i="3"></button><button type="button" aria-label="Show phone 05: BriefBook, rebuilt live" data-i="4"></button></div>
-  <div class="ring-specs" aria-live="polite">
-      <div class="spec" data-i="0">
-        <div class="tag"><span>Micro-interaction</span><b>01</b></div>
-        <h3>A like button with feelings</h3>
-        <p>Springs, a little state machine and particles. It remembers your visits and reacts to how you tap.</p>
-        <div class="chips"><code>Animatable</code><code>spring()</code><code>Canvas</code></div>
-        <div class="links"><a href="#top">See it at the top</a><span class="soon">&#9679; Live</span></div>
-      </div>
-      <div class="spec" data-i="1">
-        <div class="tag"><span>Coroutines</span><b>02</b></div>
-        <h3>What does suspend compile to?</h3>
-        <p>The state machine the compiler writes for you, step by step.</p>
-        <div class="chips"><code>suspend</code><code>Continuation</code><code>COROUTINE_SUSPENDED</code></div>
-        <div class="links"><span class="soon">&#9679; Video 1 · in the workshop</span></div>
-      </div>
-      <div class="spec" data-i="2">
-        <div class="tag"><span>Coroutines</span><b>03</b></div>
-        <h3>Structured concurrency</h3>
-        <p>Why cancelling a parent cancels its children, and the day that bites you in production.</p>
-        <div class="links"><span>Coming next</span></div>
-      </div>
-      <div class="spec" data-i="3">
-        <div class="tag"><span>Next up</span><b>04</b></div>
-        <h3>Picked in the study lives</h3>
-        <p>The topic comes out of the weekly study lives. Ideas are welcome in the comments.</p>
-        <div class="links"><span>Coming later</span></div>
-      </div>
-      <div class="spec" data-i="4">
-        <div class="tag"><span>Study lives</span><b>05</b></div>
-        <h3>BriefBook, rebuilt live</h3>
-        <p>My book-summary RPG gets its drawn redesign in the weekly study lives, one screen at a time.</p>
-        <div class="links"><a href="https://play.google.com/store/apps/details?id=com.mybriefbook.app" target="_blank" rel="noopener">On Google Play</a><a href="https://www.youtube.com/@johnkenedy" target="_blank" rel="noopener">Watch the lives</a></div>
-      </div>
+  <div class="ring-dots"><button type="button" aria-label="Show phone 01: What does suspend compile to?" data-i="0"></button><button type="button" aria-label="Show phone 02: Structured concurrency" data-i="1"></button><button type="button" aria-label="Show phone 03: Picked in the study lives" data-i="2"></button><button type="button" aria-label="Show phone 04: BriefBook, rebuilt live" data-i="3"></button></div>
+  <div class="ring-caps" aria-live="polite">
+    <div class="cap" data-i="0">
+      <div class="meta"><b>01</b><span>Coroutines</span></div>
+      <h3>What does suspend compile to?</h3>
+      <p>The state machine the compiler writes for you, step by step.</p>
+      <div class="links"><span class="soon">&#9679; Video 1 · in the workshop</span></div>
+    </div>
+    <div class="cap" data-i="1">
+      <div class="meta"><b>02</b><span>Coroutines</span></div>
+      <h3>Structured concurrency</h3>
+      <p>Why cancelling a parent cancels its children, and the day that bites you in production.</p>
+      <div class="links"><span>Coming next</span></div>
+    </div>
+    <div class="cap" data-i="2">
+      <div class="meta"><b>03</b><span>Next up</span></div>
+      <h3>Picked in the study lives</h3>
+      <p>The topic comes out of the weekly study lives. Ideas are welcome in the comments.</p>
+      <div class="links"><span>Coming later</span></div>
+    </div>
+    <div class="cap" data-i="3">
+      <div class="meta"><b>04</b><span>Study lives</span></div>
+      <h3>BriefBook, rebuilt live</h3>
+      <p>My book-summary RPG gets its drawn redesign in the weekly study lives, one screen at a time.</p>
+      <div class="links"><a href="https://play.google.com/store/apps/details?id=com.mybriefbook.app" target="_blank" rel="noopener">On Google Play</a><a href="https://www.youtube.com/@johnkenedy" target="_blank" rel="noopener">Watch the lives</a></div>
+    </div>
   </div>
 </section>
 <script>
 (function () {
   var wrap = document.querySelector('.ring-wrap'), ring = wrap.querySelector('.ring');
-  var slots = [].slice.call(ring.querySelectorAll('.slot')), specs = [].slice.call(document.querySelectorAll('.ring-specs .spec'));
+  var slots = [].slice.call(ring.querySelectorAll('.slot')), caps = [].slice.call(document.querySelectorAll('.ring-caps .cap'));
   var dots = [].slice.call(document.querySelectorAll('.ring-dots button'));
   var n = slots.length, step = 360 / n, pos = 0, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function radius() { return parseFloat(getComputedStyle(wrap).getPropertyValue('--r')) || 400; }
@@ -365,13 +352,14 @@
     slots.forEach(function (s, i) {
       var d = ((i - p) % n + n + n / 2) % n - n / 2, a = d * th, ad = Math.abs(d);
       s.style.transform = 'translateX(' + (Math.sin(a) * r).toFixed(1) + 'px) translateZ(' + ((Math.cos(a) - 1) * r).toFixed(1) + 'px) rotateY(' + (-d * 22).toFixed(1) + 'deg)';
-      s.style.opacity = ad > 2.3 ? 0 : Math.max(0, 1 - ad * .36).toFixed(2);
+      // the phone straight behind (with an even count) stays hidden, so both sides show the same number
+      s.style.opacity = Math.max(0, Math.min(1 - ad * .36, (n / 2 - ad) / .5)).toFixed(2);
       s.style.zIndex = String(100 - Math.round(ad * 10));
       s.style.filter = ad > .5 ? 'brightness(.75)' : '';
       s.firstElementChild.firstElementChild.style.opacity = ad > 1.35 ? 0 : 1;
       s.classList.toggle('on', i === active); s.setAttribute('aria-hidden', i === active ? 'false' : 'true');
     });
-    specs.forEach(function (s, i) { s.classList.toggle('on', i === active); });
+    caps.forEach(function (c, i) { c.classList.toggle('on', i === active); });
     dots.forEach(function (b, i) { b.setAttribute('aria-current', i === active ? 'true' : 'false'); });
   }
   function go(p, smooth) { pos = p; slots.forEach(function (s) { s.classList.toggle('anim', !!smooth); }); render(pos); }
@@ -387,7 +375,7 @@
   });
   slots.forEach(function (s, i) { s.addEventListener('click', function () {
     if (moved) return; var cur = ((Math.round(pos) % n) + n) % n, d = ((i - cur) % n + n + n / 2) % n - n / 2;
-    if (d) { go(Math.round(pos) + d, true); idle(); } else if (i === 0) location.hash = 'top'; }); });
+    if (d) { go(Math.round(pos) + d, true); idle(); } }); });
   var down = null, startPos = 0, moved = false;
   wrap.addEventListener('pointerdown', function (e) {
     if (e.target.closest('.ring-nav')) return;
@@ -448,6 +436,12 @@
   .reach small { display: block; color: var(--muted); font-size: 14px; margin-top: 2px; }
   .reach .go { color: var(--muted); font-size: 20px; transition: transform .25s, color .25s; }
   .reach a:hover .go { transform: translateX(4px); color: var(--accent); }
+  /* the rest in one row of small links, so the list ends about where the text beside it does */
+  .reach .more { display: flex; flex-wrap: wrap; gap: 10px; padding: 16px 4px; border-bottom: 1px solid var(--line); }
+  .reach .more a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; border-bottom: 1px solid var(--line);
+                   font-size: 14px; font-weight: 500; color: var(--ink); background: rgba(255,255,255,.03); }
+  .reach .more a:hover { padding-left: 16px; border-color: rgba(232,165,75,.5); color: var(--accent); }
+  .reach .more svg { width: 15px; height: 15px; }
   .legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; color: var(--muted); font-size: 13px; margin-top: 48px; }
   @media (max-width: 860px) {
     .contact { padding-top: 48px; }
@@ -464,9 +458,7 @@
     <ul class="reach">
       <li><a class="primary" href="https://www.linkedin.com/in/johnkenedy/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg></span><span><b>LinkedIn</b><small>Messages and work</small></span><span class="go">&rarr;</span></a></li>
       <li><a href="mailto:john@johnkenedy.dev"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.3V17h16V7.3l-8 5.6zM5.6 7l6.4 4.5L18.4 7z"/></svg></span><span><b>Email</b><small>john@johnkenedy.dev</small></span><span class="go">&rarr;</span></a></li>
-      <li><a href="resume.html"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 2h8l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm7 1.5V8h4.5zM8 12v2h8v-2zm0 4v2h6v-2z"/></svg></span><span><b>Résumé</b><small>Read it here or download the PDF</small></span><span class="go">&rarr;</span></a></li>
-      <li><a href="https://github.com/johnkenedy" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></span><span><b>GitHub</b><small>The code behind every phone</small></span><span class="go">&rarr;</span></a></li>
-      <li><a href="https://www.youtube.com/@johnkenedy" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.8 3.1z"/></svg></span><span><b>YouTube</b><small>Videos and live study sessions</small></span><span class="go">&rarr;</span></a></li>
+      <li class="more"><a href="resume.html"><svg viewBox="0 0 24 24"><path d="M6 2h8l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm7 1.5V8h4.5zM8 12v2h8v-2zm0 4v2h6v-2z"/></svg>Résumé</a><a href="https://github.com/johnkenedy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a><a href="https://www.youtube.com/@johnkenedy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.8 3.1z"/></svg>YouTube</a></li>
     </ul>
   </div>
   <div class="legal"><span>&copy; 2026 John Kenedy</span><span>Built with Kotlin, Compose Multiplatform and a lot of springs.</span></div>

@@ -17,7 +17,7 @@
   .orbit { position: relative; height: 560px; perspective: 900px; animation: arrive 1.4s cubic-bezier(.2,.8,.2,1) .2s backwards; }
   @keyframes arrive { from { opacity: 0; transform: scale(.85); } }
   .orbit .ring { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
-  .orbit canvas.core { position: absolute; left: 50%; top: 50%; width: 340px; height: 340px; margin: -170px 0 0 -170px; z-index: 5; transform: translateZ(0); }
+  .orbit canvas.core { position: absolute; left: 50%; top: 50%; width: 400px; height: 400px; margin: -200px 0 0 -200px; z-index: 5; transform: translateZ(0); pointer-events: none; }
   .orbit .chip { position: absolute; left: 50%; top: 50%; white-space: nowrap; font: 500 15px/1 "JetBrains Mono", monospace; padding: 11px 15px; border-radius: 12px; color: var(--ink);
     background: rgba(20,18,26,.85); border: 1px solid rgba(232,165,75,.35); box-shadow: 0 10px 30px -10px rgba(0,0,0,.8); will-change: transform, opacity; }
   .orbit .chip b { color: var(--accent); font-weight: 400; }
@@ -73,10 +73,6 @@
 
   /* ---------- the app you'll build ---------- */
   .final-app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
-  .tapbox { position: relative; height: 440px; border-radius: 30px; border: 1px solid var(--line); background: radial-gradient(circle at 50% 55%, rgba(232,165,75,.16), transparent 60%), rgba(255,255,255,.015); overflow: hidden; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
-  .tapbox canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .tapbox .count { position: absolute; left: 0; right: 0; bottom: 26px; text-align: center; font: 700 20px/1 Inter, sans-serif; }
-  .tapbox .count small { display: block; margin-top: 8px; font: 400 13px/1 Inter, sans-serif; color: var(--muted); }
 
   .whos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
   .whos .card h3 { margin: 14px 0 8px; font-size: 20px; }
@@ -86,7 +82,7 @@
 
   @media (max-width: 980px) {
     .hero, .final-app, .faqwrap { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-    .orbit { height: 440px; } .orbit canvas.core { width: 260px; height: 260px; margin: -130px 0 0 -130px; }
+    .orbit { height: 440px; } .orbit canvas.core { width: 306px; height: 306px; margin: -153px 0 0 -153px; }
     .build { grid-template-columns: minmax(0, 1fr); } .build .stage { order: -1; }
     .whos { grid-template-columns: minmax(0, 1fr); }
     .curr { padding-left: 46px; } .curr .line { left: 12px; } .mod .dot { left: -42px; }
@@ -116,11 +112,11 @@
 </div>
 
 <main>
-<section class="wrap hero" data-say="A whole course! About me, sort of.|Those words orbiting me? You'll know them all.">
+<section class="wrap hero" data-say="A whole course. I'm the strict teacher.|Those words orbiting me? You'll know them all.">
   <div class="copy">
     <span class="pill">Coming soon</span>
     <h1 class="big"><span class="first">Compose</span><span class="last">From zero<i>.</i></span></h1>
-    <p class="lede">A beginner course on Jetpack Compose. <b>From your first composable to a small app you'll be proud of</b>: the heart that lives on this site.</p>
+    <p class="lede">A beginner course on Jetpack Compose. <b>From your first composable to a small app you'll be proud of</b>: a heart you can tap, drawn and animated in Compose.</p>
     <div class="cta">
       <a class="btn violet" id="notifyTop" href="https://www.youtube.com/@johnkenedy?sub_confirmation=1" data-hover-say="Subscribers hear first.|Ring the bell too!" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.8 3.1z"/></svg>Get notified on YouTube</a>
       <a class="link" href="#build">Try a lesson ↓</a>
@@ -137,7 +133,7 @@
       <span class="chip"><b>@</b>Composable</span><span class="chip">Column</span><span class="chip">Row</span><span class="chip">Box</span>
       <span class="chip">Modifier<b>.</b>padding</span><span class="chip">remember</span><span class="chip">LazyColumn</span><span class="chip">animate<b>*</b>AsState</span>
       <span class="chip">LaunchedEffect</span><span class="chip">spring()</span><span class="chip">Canvas</span><span class="chip">mutableStateOf</span>
-      <canvas class="jkheart core" data-talk="#notifyTop, #ring .chip"></canvas>
+      <canvas class="jkheart core" data-lively data-room="1.18" data-talk="#notifyTop, #ring .chip"></canvas>
     </div>
   </div>
 </section>
@@ -163,19 +159,28 @@
   </div>
 </section>
 
-<section class="wrap section" id="curriculum" data-say="Eight stops. The last one is me!|Click a module to peek inside.">
+<section class="wrap section" id="curriculum" data-say="Eight stops. The last one is the heart.|Click a module to peek inside.">
   <div class="sec-head" data-reveal><h2 class="sig"><span class="s1">What</span><span class="s2">you'll learn<i>.</i></span></h2><p>Short modules, each ending with something running on your phone. The plan may still change a little before launch.</p></div>
   <div class="curr" id="curr"><div class="line"><i></i></div></div>
 </section>
 
-<section class="wrap section" id="app" data-say="Go on, tap me. Well, my twin.|You'll build this. All of it.">
+<section class="wrap section" id="app" data-say="Tap it. That heart's been waiting.|You'll build this. All of it.">
   <div class="final-app">
     <div data-reveal>
       <h2 class="sig"><span class="s1">The</span><span class="s2">final app<i>.</i></span></h2>
-      <p class="lede">The course ends with the heart: drawn with a Canvas, squashing on a spring when you tap it, with eyes that follow you. The same one in the phone on the <a class="link" href="index.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:4px">home page</a>.</p>
+      <p class="lede">The course ends with the heart: drawn with a Canvas, squashing on a spring when you tap it, with eyes that follow you. The same code as the phone on the <a class="link" href="index.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:4px">home page</a>.</p>
       <p class="lede" style="margin-top:-14px">Tap the one on the right. Then imagine having written it.</p>
     </div>
-    <div class="tapbox" id="tapbox" data-reveal data-hover-say="Tap! Tap tap tap!|That's my twin in there."><canvas id="tapc"></canvas><div class="count"><span id="likes">0 likes</span><small>Canvas + Animatable + spring()</small></div></div>
+    <div class="stage" data-reveal data-hover-say="Tap! Tap tap tap!|I'll count the taps.">
+      <div class="halo"></div>
+      <div class="float">
+        <div class="device" data-ry="14" data-rx="3" style="--rx:0deg;--ry:0deg">
+          <div class="back"></div>
+          <div class="front"><div class="screen"><div class="booting"></div><div id="phone-like"></div><div class="island"></div><div class="glare"></div></div></div>
+        </div>
+      </div>
+      <div class="floor"></div>
+    </div>
   </div>
 </section>
 
@@ -202,11 +207,12 @@
 </section>
 
 <section class="wrap">
-  <div class="band" data-reveal data-say="Subscribe and you'll know first.|I'll be in every lesson. Promise.">
+  <div class="band" data-reveal data-say="Subscribe and you'll know first.|I'll be in every lesson. Watching.">
     <h2>Be there on day one.</h2>
     <p>The course opens soon. Subscribe on YouTube or follow on LinkedIn, and you'll know when it does.</p>
     <div class="cta"><a class="btn" id="notifyBottom" href="https://www.youtube.com/@johnkenedy?sub_confirmation=1" data-hover-say="Yes! That one.|Day one, together." target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.8 3.1z"/></svg>Subscribe on YouTube</a><a class="link" href="https://www.linkedin.com/in/johnkenedy/" target="_blank" rel="noopener">Follow on LinkedIn →</a></div>
-    <canvas class="jkheart" data-talk="#notifyBottom"></canvas>
+    <div class="jk-pres" id="presBand" role="img" aria-label="Jowl, the owl, next to the subscribe button"></div>
+    <div class="jk-notes left-of" id="notesBand" aria-live="polite"></div>
   </div>
   <footer class="foot">
     <span>&copy; 2026 John Kenedy</span>
@@ -215,8 +221,12 @@
 </section>
 </main>
 
-<script src="common.js"></script>
 <script src="drawn.js"></script>
+<script src="common.js"></script>
+<script>
+jkPresent(document.getElementById('presBand'), document.getElementById('notesBand'),
+  ['Subscribe and you\'ll know first.', 'I\'ll be in every lesson. Watching.', 'Day one. Front row. Me.', 'I take attendance.', 'The heart is waiting for you.']);
+</script>
 <script>
 {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -380,39 +390,6 @@ fun TheHeart() {
     for (const m of curr.querySelectorAll('.mod')) m.classList.toggle('lit', m.getBoundingClientRect().top + 30 < innerHeight * .6);
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-  // ---------------------------------------------------------------- the tap box: squash on a spring, burst of little hearts
-  const box = document.getElementById('tapbox'), c = document.getElementById('tapc'), ctx = c.getContext('2d'), likesEl = document.getElementById('likes');
-  let likes = 0, sq = 1, sqv = 0, mouth = 0, parts = [], last = performance.now();
-  const tap = () => {
-    likes++; likesEl.textContent = likes + (likes === 1 ? ' like' : ' likes');
-    sq = .78; sqv = 0; mouth = 1;
-    const r = box.getBoundingClientRect();
-    for (let i = 0; i < 16; i++) { const a = -Math.PI / 2 + (Math.random() - .5) * Math.PI * 1.3, v = 260 + Math.random() * 260;
-      parts.push({ x: r.width / 2, y: r.height * .46, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, s: 10 + Math.random() * 14, h: Math.random() < .5, rot: Math.random() * 6 }); }
-  };
-  box.addEventListener('pointerdown', tap);
-  const draw = now => {
-    const dt = Math.min(.033, (now - last) / 1000); last = now;
-    const r = box.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
-    if (c.width !== Math.round(r.width * dpr)) { c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); }
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, r.width, r.height);
-    // spring back (stiffness 500, damping ratio 0.4), like the Compose version
-    const k = 500, cdamp = 2 * .4 * Math.sqrt(k); sqv += (k * (1 - sq) - cdamp * sqv) * dt; sq += sqv * dt;
-    mouth = Math.max(0, mouth - dt * 2.5);
-    parts = parts.filter(p => (p.life -= dt * 1.1) > 0);
-    for (const p of parts) {
-      p.vy += 700 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += dt * 3;
-      ctx.save(); ctx.globalAlpha = Math.max(0, p.life); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-      if (p.h) { window.jkHeartPath(ctx, p.s * 1.6); ctx.fillStyle = '#E8A54B'; ctx.fill(); } else { ctx.beginPath(); ctx.arc(0, 0, p.s * .25, 0, 7); ctx.fillStyle = '#F1E6CF'; ctx.fill(); }
-      ctx.restore();
-    }
-    const s = Math.min(r.width, r.height) * .42, mx2 = (window._mx ?? r.left + r.width / 2) - r.left - r.width / 2, my2 = (window._my ?? r.top) - r.top - r.height * .46, d = Math.hypot(mx2, my2) || 1;
-    window.jkDrawHeart(ctx, r.width / 2, r.height * .46, s, { squash: sq, mouth: mouth * .85, look: [mx2 / d * Math.min(1, d / 200), my2 / d * Math.min(1, d / 200)] });
-    requestAnimationFrame(draw);
-  };
-  addEventListener('mousemove', e => { window._mx = e.clientX; window._my = e.clientY; }, { passive: true });
-  requestAnimationFrame(draw);
 }
 </script>
 <div id="buddy" aria-hidden="true"></div>

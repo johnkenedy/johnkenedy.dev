@@ -87,7 +87,7 @@
   .road svg.path { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .road svg.path .bg { fill: none; stroke: rgba(255,255,255,.07); stroke-width: 3; stroke-dasharray: 2 12; stroke-linecap: round; }
   .road svg.path .fg { fill: none; stroke: url(#roadGrad); stroke-width: 4; stroke-linecap: round; }
-  .road canvas.walker { position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; left: 0; top: 0; z-index: 2; }
+  .road canvas.walker { position: absolute; width: 210px; height: 210px; margin: -105px 0 0 -105px; left: 0; top: 0; z-index: 2; }
   .stop { position: absolute; width: min(420px, 44%); }
   .stop .k { font: 700 13px/1 "JetBrains Mono", monospace; color: var(--accent); letter-spacing: .1em; }
   .stop h3 { font-size: clamp(22px, 2.4vw, 30px); margin: 10px 0 10px; letter-spacing: -.02em; }
@@ -104,6 +104,7 @@
     .road svg.path { width: 60px; }
     .stop { position: relative; width: auto; left: auto !important; right: auto !important; top: auto !important; text-align: left !important; }
   }
+  @media (max-width: 980px) { .road canvas.walker { width: 88px; height: 88px; margin: -44px 0 0 -44px; } }
   @media (max-width: 560px) { .seg { grid-template-columns: minmax(0, 1fr); } .chat .body { height: 340px; } .chat-wrap canvas.peek { right: -10px; } }
 </style>
 <link rel="stylesheet" href="drawn.css">
@@ -205,7 +206,7 @@
       <defs><linearGradient id="roadGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8A54B"/><stop offset="1" stop-color="#F3C27A"/></linearGradient></defs>
       <path class="bg" id="roadBg"/><path class="fg" id="roadFg"/>
     </svg>
-    <canvas class="jkheart walker" id="walker" data-look="0,0.6"></canvas>
+    <canvas class="jkheart walker" id="walker" data-look="0,0.6" data-fly></canvas>
     <div class="stop s1" data-reveal><div class="k">01</div><h3>Message me on LinkedIn</h3><p>Tell me where you are, what you've tried, and where you want to get. A few lines is enough.</p></div>
     <div class="stop s2" data-reveal><div class="k">02</div><h3>We pick the format</h3><p>A single session to unblock something, or a few over some weeks. We agree on it before anything starts.</p></div>
     <div class="stop s3" data-reveal><div class="k">03</div><h3>You leave with a plan</h3><p>Written next steps after every session, and reviews of your code as you go.</p></div>
@@ -229,7 +230,8 @@
     <h2>Stuck, or ready for the next step?</h2>
     <p>Write me on LinkedIn. Tell me where you are and where you want to be, and we'll take it from there.</p>
     <div class="cta"><a class="btn" id="ctaBottom" href="https://www.linkedin.com/in/johnkenedy/" data-hover-say="Yes! That one.|Go on, a few lines is enough." target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg>Message me on LinkedIn</a><a class="link" href="course.html">Or see the course →</a></div>
-    <canvas class="jkheart" data-talk="#ctaBottom"></canvas>
+    <div class="jk-pres" id="presBand" role="img" aria-label="Jowl, the owl, next to the LinkedIn button"></div>
+    <div class="jk-notes left-of" id="notesBand" aria-live="polite"></div>
   </div>
   <footer class="foot">
     <span>&copy; 2026 John Kenedy</span>
@@ -238,8 +240,12 @@
 </section>
 </main>
 
-<script src="common.js"></script>
 <script src="drawn.js"></script>
+<script src="common.js"></script>
+<script>
+jkPresent(document.getElementById('presBand'), document.getElementById('notesBand'),
+  ['This is the button. Right there.', 'One message. That\'s the whole step.', 'Stuck is a fine place to start.', 'Bring your code. I\'ll bring the glasses.', 'He reads every message. I watch him do it.']);
+</script>
 <script>
 {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
