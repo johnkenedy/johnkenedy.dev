@@ -44,22 +44,30 @@
   // Jowl, as the same paper sticker that walks the page, in every small canvas that used to hold a heart; same signature as before.
   // The drawings are swapped by state (blink, talk, asleep) and the canvas adds the bob, tilt and glow.
   var heads = {};
-  ['idle', 'blink2', 'talk', 'sleep'].forEach(function (n) { var im = new Image(); im.src = 'img/jowl/' + n + '.webp'; heads[n] = im; });
+  ['idle', 'blink2', 'talk', 'talk-shut', 'sleep', 'fly-up', 'fly-mid', 'fly-down'].forEach(function (n) { var im = new Image(); im.src = 'img/jowl/' + n + '.webp'; heads[n] = im; });
+  var flapCycle = ['fly-up', 'fly-mid', 'fly-down', 'fly-mid'];
   window.jkDrawHeart = function (ctx, x, y, s, o) {
     o = o || {};
-    var lid = o.lid || 0, mouth = o.mouth || 0, tilt = o.tilt || 0;
-    ctx.save(); ctx.translate(x, y); ctx.rotate(tilt);
+    var look = o.look || [0, 0], lid = o.lid || 0, mouth = o.mouth || 0, tilt = o.tilt || 0, sq = o.squash || 1, now = performance.now();
+    var flap = still ? 0 : scrollBeat();
+    ctx.save();
+    // leans toward the cursor (the drawings can't move their eyes), squashes on taps, rises while it flaps
+    ctx.translate(x + look[0] * s * .07, y + look[1] * s * .04 + s * .42 * (1 - sq) - (flap > .08 ? Math.abs(Math.sin(now / 90)) * s * .1 * flap : 0));
+    ctx.rotate(tilt + look[0] * .06);
+    ctx.scale(1 + (1 - sq) * .45, sq);
     if (o.glow !== false) {
       var gr = Math.min(s * 1.1, o.room || s * 1.1), g = ctx.createRadialGradient(0, 0, 0, 0, 0, gr);
       g.addColorStop(0, 'rgba(232,165,75,.26)'); g.addColorStop(1, 'rgba(232,165,75,0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, gr, 0, 7); ctx.fill();
     }
-    var flap = scrollBeat();
-    if (flap > .05 && !still) ctx.translate(0, -Math.abs(Math.sin(performance.now() / 70)) * s * .08 * flap);
-    var key = lid > .95 && o.asleep ? 'sleep' : lid > .4 ? 'blink2' : mouth > .2 ? 'talk' : 'idle';
+    var key = flap > .08 ? flapCycle[Math.floor(now / 70) % 4]
+      : lid > .95 && o.asleep ? 'sleep'
+      : lid > .4 ? 'blink2'
+      : mouth > .2 ? (Math.floor(now / 140) % 2 ? 'talk' : 'talk-shut')
+      : 'idle';
     var im = heads[key].complete && heads[key].naturalWidth ? heads[key] : heads.idle;
     // frames are 780 x 600 with the face at (390, 250); the owl body fills about a third of the width
-    var w = s * 3.5, h = w * 600 / 780;
+    var w = s * (key.indexOf('fly') === 0 ? 2.5 : 3.5), h = w * 600 / 780;
     if (im.complete && im.naturalWidth) ctx.drawImage(im, -w / 2, -h * 250 / 600 - s * .05, w, h);
     ctx.restore();
   };
