@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résumé — John Kenedy</title>
+<meta name="description" content="John Kenedy, Senior Android Engineer: six years of Android, five of them in banking, insurance and airlines. Read it here or download the PDF.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="John Kenedy">
+<meta property="og:title" content="Résumé — John Kenedy">
+<meta property="og:description" content="John Kenedy, Senior Android Engineer: six years of Android, five of them in banking, insurance and airlines. Read it here or download the PDF.">
+<meta property="og:url" content="https://johnkenedy.dev/resume.html">
+<meta property="og:image" content="https://johnkenedy.dev/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="A dark, animated résumé page for an Android engineer: a career line that fills as you scroll, a stack lens that lights up where each skill was used, and a PDF to download.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A1410'/%3E%3Cpath d='M11 26C8 18 10 12 14 9c1 5 3 8 8 10M53 26c3-8 1-14-3-17-1 5-3 8-8 10' fill='none' stroke='%23F1E6CF' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='34' r='11' fill='%23E8A54B' stroke='%23F1E6CF' stroke-width='2.4'/%3E%3Ccircle cx='42' cy='34' r='11' fill='%23E8A54B' stroke='%23F1E6CF' stroke-width='2.4'/%3E%3Ccircle cx='23' cy='35' r='5' fill='%23140F12'/%3E%3Ccircle cx='43' cy='35' r='5' fill='%23140F12'/%3E%3Cpath d='M29 45l3 6 3-6z' fill='%23E8A54B'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="common.css">
+<style>
+  /* ---------- hero ---------- */
+  .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 48px; align-items: center; min-height: min(820px, calc(100vh - 76px)); padding-top: 20px; padding-bottom: 40px; }
+  .hero .copy > * { animation: rise .8s cubic-bezier(.3,.7,.3,1) backwards; }
+  .hero .copy > :nth-child(1) { animation-delay: .05s; } .hero .copy > :nth-child(3) { animation-delay: .35s; } .hero .copy > :nth-child(4) { animation-delay: .45s; } .hero .copy > :nth-child(5) { animation-delay: .55s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  .facts { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 30px; margin-top: 46px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .facts div { font-size: 13px; color: var(--muted); max-width: 11em; }
+  .facts b { display: block; font: 800 28px/1.1 "Inter Display", Inter, sans-serif; color: var(--ink); letter-spacing: -.02em; }
+  .facts b em { font-style: normal; color: var(--accent); }
+  @media (max-width: 640px) { .facts { grid-template-columns: repeat(2, auto); gap: 22px 34px; } }
+
+  /* the paper: a PDF-like page that floats and turns toward the cursor */
+  .paper-wrap { position: relative; display: grid; place-items: center; perspective: 1400px; animation: arrive 1.2s cubic-bezier(.2,.8,.2,1) .3s backwards; }
+  @keyframes arrive { from { opacity: 0; transform: translateY(50px) scale(.95); } }
+  .paper { --rx: 6deg; --ry: -14deg; position: relative; width: min(380px, 100%); aspect-ratio: 210 / 297; border-radius: 14px; padding: 30px 28px; text-decoration: none; color: #1A1A1F;
+    background: linear-gradient(180deg, #FBFBFD, #EDEDF2); transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .7s cubic-bezier(.2,.8,.2,1);
+    box-shadow: 0 50px 120px -30px rgba(232,165,75,.55), 0 30px 60px -20px rgba(0,0,0,.8), inset 0 0 0 1px rgba(0,0,0,.06); overflow: hidden; }
+  .paper .nm { font: 800 19px/1.1 "Inter Display", Inter, sans-serif; letter-spacing: .02em; }
+  .paper .tt { font-size: 10px; color: #6A6A75; margin: 4px 0 14px; }
+  .paper .ln { height: 6px; border-radius: 3px; background: #DCDCE4; margin: 7px 0; }
+  .paper .ln.s { width: 64%; } .paper .ln.m { width: 82%; }
+  .paper .hd { height: 7px; width: 34%; border-radius: 3px; background: #E8A54B; opacity: .75; margin: 18px 0 10px; }
+  .paper .shine { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(calc(110deg + var(--ry) * 2), rgba(255,255,255,.55), rgba(255,255,255,0) 45%); mix-blend-mode: soft-light; }
+  .paper .stamp { position: absolute; right: 18px; bottom: 18px; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: #0E0B10; color: #fff; font: 600 13px/1 Inter, sans-serif;
+    box-shadow: 0 8px 24px rgba(232,165,75,.45); transform: translateY(6px); opacity: .92; transition: transform .4s cubic-bezier(.2,.8,.2,1), opacity .3s; }
+  .paper .stamp svg { width: 15px; height: 15px; fill: currentColor; }
+  .paper:hover .stamp { transform: none; opacity: 1; }
+  .paper-wrap .orb { position: absolute; border-radius: 50%; filter: blur(50px); pointer-events: none; z-index: -1; }
+  .paper-wrap .o1 { width: 280px; height: 280px; right: 0; top: -30px; background: rgba(232,165,75,.32); animation: orb 9s ease-in-out infinite; }
+  .paper-wrap .o2 { width: 200px; height: 200px; left: 10px; bottom: -20px; background: rgba(243,194,122,.16); animation: orb 11s ease-in-out infinite reverse; }
+  @keyframes orb { 50% { transform: translate(30px, 40px) scale(1.15); } }
+
+  .hero .jk-pres { left: -16%; bottom: -10%; width: 62%; }
+  .hero .jk-notes { left: 44%; bottom: 25%; }
+  @media (max-width: 900px) { .hero .jk-pres { left: -6%; width: 46%; } .hero .jk-notes { left: 38%; bottom: 24%; width: 170px; } }
+  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; min-height: 0; } .paper-wrap { margin: 10px 0 20px; } .paper { width: min(220px, 62vw); padding: 18px; } .paper .nm { font-size: 14px; } }
+
+  /* ---------- stack lens ---------- */
+  .section { padding-top: 110px; }
+  .lens { position: sticky; top: 76px; z-index: 5; margin: 0 -28px; padding: 14px 28px; background: linear-gradient(180deg, rgba(14,11,16,.92) 70%, rgba(14,11,16,0)); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { appearance: none; cursor: pointer; font: 500 13px/1 Inter, sans-serif; color: var(--muted); padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.03);
+    transition: color .2s, border-color .2s, background .2s, transform .3s cubic-bezier(.2,.8,.2,1); }
+  .chip:hover { color: var(--ink); border-color: rgba(255,255,255,.2); }
+  .chip.on { color: #fff; background: var(--accent); border-color: var(--accent); box-shadow: 0 6px 24px rgba(232,165,75,.4); transform: translateY(-1px); }
+  .lens-say { min-height: 1.6em; margin-top: 10px; font-size: 14px; color: var(--muted); }
+  .lens-say b { color: var(--ink); }
+  @media (max-width: 860px) { .lens { position: relative; top: 0; } .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; } .chips::-webkit-scrollbar { display: none; } .chip { flex: none; } }
+
+  /* ---------- the career line ---------- */
+  .line { position: relative; margin-top: 26px; padding-left: 64px; }
+  .line .rail, .line .fill { position: absolute; left: 22px; top: 8px; bottom: 8px; width: 2px; border-radius: 2px; }
+  .line .rail { background: var(--line); }
+  .line .fill { bottom: auto; height: 0; background: linear-gradient(180deg, var(--accent2), var(--accent)); box-shadow: 0 0 14px var(--accent); }
+  .line canvas.rider { position: absolute; left: 23px; top: 0; width: 84px; height: 84px; margin: -42px 0 0 -42px; z-index: 2; pointer-events: none; }
+  .stop { position: relative; padding-bottom: 56px; transition: opacity .45s, filter .45s; }
+  .stop::before { content: ""; position: absolute; left: -48px; top: 10px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid rgba(255,255,255,.25); transition: border-color .4s, box-shadow .4s, background .4s; }
+  .stop.lit::before { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 6px rgba(232,165,75,.18), 0 0 16px var(--accent); }
+  .when { font: 13px/1 "JetBrains Mono", monospace; color: var(--accent2); display: flex; align-items: center; gap: 10px; }
+  .now { display: inline-flex; align-items: center; gap: 6px; font: 600 11px/1 Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #fff; padding: 5px 9px; border-radius: 999px; background: rgba(232,165,75,.25); border: 1px solid rgba(232,165,75,.5); }
+  .now::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #3BD671; box-shadow: 0 0 8px #3BD671; animation: pulse 1.6s ease-in-out infinite; }
+  .stop h3 { font: 800 clamp(24px, 2.6vw, 32px)/1.15 "Inter Display", Inter, sans-serif; letter-spacing: -.02em; margin: 12px 0 4px; }
+  .stop .at { color: var(--ink); font-weight: 600; }
+  .stop .ctx { color: var(--muted); margin: 0 0 18px; }
+  .stop .card { padding: 24px 26px; }
+  .stop ul { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 12px; }
+  .stop li { position: relative; padding-left: 24px; }
+  .stop li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 10px; height: 2px; border-radius: 2px; background: var(--accent); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags span { font: 12px/1 "JetBrains Mono", monospace; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); color: var(--muted); transition: color .3s, border-color .3s, background .3s; }
+  .tags span.hit { color: #fff; border-color: var(--accent); background: rgba(232,165,75,.22); }
+  .line.lensed .stop:not(.match) { opacity: .28; filter: saturate(.3); }
+  .line.lensed .stop.match .card { border-color: rgba(232,165,75,.45); }
+  @media (max-width: 560px) { .line { padding-left: 44px; } .line .rail, .line .fill { left: 12px; } .line canvas.rider { left: 13px; } .stop::before { left: -38px; } }
+
+  /* ---------- projects ---------- */
+  .projects { display: grid; }
+  .proj h3 { font-size: 22px; margin: 0 0 6px; letter-spacing: -.015em; }
+  .proj .kind { font: 12px/1 "JetBrains Mono", monospace; color: var(--accent2); }
+  .proj p { color: var(--muted); margin: 14px 0 18px; }
+  .proj .big { display: block; font: 800 40px/1 "Inter Display", Inter, sans-serif; letter-spacing: -.03em; margin-top: 16px; }
+  .proj .big em { font-style: normal; color: var(--accent); }
+  .proj .big + small { color: var(--muted); font-size: 13px; }
+  .proj a.go { display: inline-flex; margin-top: 16px; font-weight: 600; text-decoration: none; color: var(--ink); }
+  .proj a.go:hover { color: var(--accent2); }
+  .proj.match { border-color: rgba(232,165,75,.45); }
+  .projects.lensed .proj:not(.match) { opacity: .28; filter: saturate(.3); }
+  .proj { transition: opacity .45s, filter .45s, transform .5s cubic-bezier(.2,.8,.2,1), border-color .3s; }
+
+  /* ---------- the rest ---------- */
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .grid3 h4 { margin: 0 0 14px; font: 12px/1 "JetBrains Mono", monospace; color: var(--accent2); text-transform: uppercase; letter-spacing: .08em; }
+  .lang { display: grid; gap: 14px; }
+  .lang div { display: grid; gap: 6px; }
+  .lang .row { display: flex; justify-content: space-between; font-size: 15px; }
+  .lang .row small { color: var(--muted); }
+  .lang .bar2 { height: 6px; border-radius: 3px; background: rgba(255,255,255,.06); overflow: hidden; }
+  .lang .bar2 i { display: block; height: 100%; width: 0; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 1.4s cubic-bezier(.2,.8,.2,1) .2s; }
+  .in .lang .bar2 i, .lang.in .bar2 i { width: var(--w); }
+  .grid3 ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; color: var(--muted); font-size: 15px; }
+  .grid3 ul b { color: var(--ink); font-weight: 600; }
+  @media (max-width: 980px) { .grid3 { grid-template-columns: 1fr; } }
+</style>
+<link rel="stylesheet" href="drawn.css">
+</head>
+<body>
+<div class="grid-bg"></div>
+<div class="room" id="room"></div>
+<div class="progress" id="progress"></div>
+
+<div class="bar" id="bar">
+<header class="wrap">
+  <a class="brand" href="index.html" aria-label="John Kenedy, home"><span class="b1">John</span><span class="b2">Kenedy<i>.</i></span></a>
+  <nav>
+    <a href="index.html#work">Work</a><a href="resume.html" class="on">Résumé</a><a href="index.html#contact">Contact</a>
+    <span class="icons">
+      <a href="https://www.linkedin.com/in/johnkenedy/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg></a>
+      <a href="https://github.com/johnkenedy" aria-label="GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a>
+      <a href="https://www.youtube.com/@johnkenedy" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.8 3.1z"/></svg></a>
+    </span>
+  </nav>
+</header>
+</div>
+
+<main>
+<section class="wrap hero" data-say="The short version. The PDF has every detail.|Tap the paper. It's the real PDF.">
+  <div class="copy">
+    <span class="pill">Open to remote and international roles</span>
+    <h1 class="big"><span class="first">Résumé</span><span class="last">Six years<i>.</i></span></h1>
+    <p class="lede">Senior Android engineer. <b>Kotlin and Jetpack Compose for apps used by millions</b>, in banking, insurance and now airlines, with a soft spot for observability, tests and clean architecture.</p>
+    <div class="cta">
+      <a class="btn violet" href="files/John-Kenedy-Resume.pdf" download data-hover-say="Two pages. No fluff.|Fresh off the press."><svg class="bold" viewBox="0 0 24 24"><path d="M12 3.5v11.5M6.5 10l5.5 5.5 5.5-5.5M4.5 20.5h15"/></svg>Download PDF</a>
+      <a class="link" href="files/John-Kenedy-Resume.pdf" target="_blank" rel="noopener">Open in a new tab ↗</a>
+    </div>
+    <div class="facts">
+      <div><b><span data-count="6">0</span><em>+</em></b>years of Android</div>
+      <div><b>Millions</b>of users on Itaú's investment app</div>
+      <div><b><span data-count="2100">0</span></b>installs in BriefBook's first three weeks</div>
+      <div><b><span data-count="90">0</span><em>+</em></b>Cloud Functions behind it</div>
+    </div>
+  </div>
+  <div class="paper-wrap">
+    <div class="orb o1"></div><div class="orb o2"></div>
+    <a class="paper" id="paper" href="files/John-Kenedy-Resume.pdf" target="_blank" rel="noopener" aria-label="Open the résumé PDF">
+      <div class="nm">JOHN KENEDY NEVES</div>
+      <div class="tt">Senior Android Engineer · Kotlin · Jetpack Compose · KMP</div>
+      <div class="hd"></div><div class="ln"></div><div class="ln m"></div><div class="ln"></div><div class="ln s"></div>
+      <div class="hd"></div><div class="ln m"></div><div class="ln"></div><div class="ln s"></div><div class="ln m"></div><div class="ln"></div><div class="ln s"></div>
+      <div class="hd"></div><div class="ln"></div><div class="ln m"></div><div class="ln s"></div>
+      <span class="shine"></span>
+      <span class="stamp"><svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14zM5 5h6v2H6v11h11v-5h2v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>Open PDF</span>
+    </a>
+    <div class="jk-pres" id="presHero" role="img" aria-label="Jowl, the owl, presenting the résumé"></div>
+    <div class="jk-notes" id="notesHero" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="wrap section" id="career" data-say="Pick a skill up there. I'll show you where he used it.|Scroll down. The line follows you.">
+  <div class="sec-head" data-reveal>
+    <h2 class="sig"><span class="s1">Career</span><span class="s2">The line<i>.</i></span></h2>
+    <p>From restaurant apps to the biggest bank in Latin America and an airline group in Europe. Pick a skill to see where it shows up.</p>
+  </div>
+
+  <div class="lens">
+    <div class="chips" id="chips" role="group" aria-label="Show where a skill was used">
+      <button class="chip" data-k="compose">Jetpack Compose</button>
+      <button class="chip" data-k="kotlin">Kotlin</button>
+      <button class="chip" data-k="arch">MVVM / MVI</button>
+      <button class="chip" data-k="firebase">Firebase</button>
+      <button class="chip" data-k="obs">Observability</button>
+      <button class="chip" data-k="test">Testing</button>
+      <button class="chip" data-k="ci">CI/CD</button>
+      <button class="chip" data-k="di">Koin / DI</button>
+      <button class="chip" data-k="ai">AI / LLM</button>
+    </div>
+    <div class="lens-say" id="lensSay" aria-live="polite">Five roles and projects, one stack. Tap a skill.</div>
+  </div>
+
+  <div class="line" id="line">
+    <span class="rail"></span><span class="fill" id="fill"></span>
+    <canvas class="jkheart rider" id="rider" data-fly></canvas>
+
+    <article class="stop" data-k="kotlin arch firebase" data-name="Freelance apps">
+      <div class="when">08/2020 — 11/2021</div>
+      <h3>Android Developer <span class="at">· Freelance</span></h3>
+      <p class="ctx">Android apps for a restaurant and a supermarket.</p>
+      <div class="card tilt">
+        <ul>
+          <li>Designed and built three connected Kotlin apps that a restaurant used to run its orders and management, sharing one real-time Firestore database, with QR code reading and Bluetooth printing.</li>
+          <li>Built the shopping app and the admin app that a supermarket used for years, with product search, cart, delivery addresses, checkout, order history and product management.</li>
+        </ul>
+        <div class="tags"><span data-k="kotlin">Kotlin</span><span data-k="arch">MVVM</span><span data-k="arch">Clean Architecture</span><span data-k="firebase">Firestore</span></div>
+      </div>
+    </article>
+
+    <article class="stop" data-k="kotlin java compose arch obs ci test di" data-name="NTT DATA · Itaú">
+      <div class="when">11/2021 — 09/2025</div>
+      <h3>Mobile Software Engineer <span class="at">· NTT DATA</span></h3>
+      <p class="ctx">The Itaú investment app, at Latin America's largest bank, used by millions.</p>
+      <div class="card tilt">
+        <ul>
+          <li>Architected the Datadog integration in a large multi-module app, separating core network logic from feature code so other teams could reuse it.</li>
+          <li>Built dashboards for key user journeys that cut the resolution of recurring incidents from hours to minutes.</li>
+          <li>Delivered the end-to-end CDB investment flow, a business-critical journey used at scale.</li>
+          <li>Optimised the internal WebView library, established the team's code-review standards and guided junior developers.</li>
+        </ul>
+        <div class="tags"><span data-k="kotlin">Kotlin</span><span data-k="java">Java</span><span data-k="compose">Jetpack Compose</span><span data-k="arch">MVVM</span><span data-k="obs">Datadog</span><span data-k="ci">CI/CD</span><span data-k="test">JUnit · MockK</span><span data-k="di">Koin</span></div>
+      </div>
+    </article>
+
+    <article class="stop" data-k="kotlin compose arch firebase obs ci test di" data-name="TQI · PagBank">
+      <div class="when">09/2025 — 09/2026</div>
+      <h3>Mobile Software Engineer <span class="at">· TQI</span></h3>
+      <p class="ctx">Insurance features for PagBank, a leading Brazilian digital bank.</p>
+      <div class="card tilt">
+        <ul>
+          <li>Took over an insurance feature mid-build with no Android handover, and delivered mobile phone and income loss insurance in Kotlin and Compose.</li>
+          <li>Led the migration of a legacy product from MVC/XML to Jetpack Compose and MVVM, improving UI performance and maintainability.</li>
+          <li>Built Firebase dashboards that surfaced stability and performance issues in production, and worked on the migration to Datadog.</li>
+          <li>Wrote the technical documentation (screens, flows, API contracts) to speed up onboarding, and mentored junior developers every week.</li>
+        </ul>
+        <div class="tags"><span data-k="kotlin">Kotlin</span><span data-k="compose">Jetpack Compose</span><span data-k="arch">MVVM / MVI</span><span data-k="firebase">Firebase</span><span data-k="obs">Datadog</span><span data-k="ci">CI/CD</span><span data-k="test">JUnit</span><span data-k="di">Koin</span></div>
+      </div>
+    </article>
+
+    <article class="stop" data-k="kotlin compose firebase ci" data-name="Aubay · Lufthansa Group">
+      <div class="when">09/2026 — today <span class="now">Now</span></div>
+      <h3>Android Developer <span class="at">· Aubay, Lufthansa Group</span></h3>
+      <p class="ctx">The Lufthansa Group App: one Android codebase in full Jetpack Compose, for several airlines. Based in Portugal.</p>
+      <div class="card tilt">
+        <ul>
+          <li>Moved the “Add booking” flow from a legacy service to new microservice APIs, behind a Firebase feature flag that keeps the old flow as a fallback.</li>
+          <li>Agreed the error cases with the backend team, and unit-tested every success and error path.</li>
+          <li>Write the technical documentation and review the team's pull requests, in a codebase shared by several airlines.</li>
+        </ul>
+        <div class="tags"><span data-k="kotlin">Kotlin</span><span data-k="compose">Jetpack Compose</span><span data-k="firebase">Firebase Remote Config</span><span data-k="ci">Azure DevOps</span><span>Jira · Confluence</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="wrap section" id="projects" data-say="He builds things after work too.|BriefBook has owls. I'm the founder.">
+  <div class="sec-head" data-reveal>
+    <h2 class="sig"><span class="s1">Projects</span><span class="s2">On the side<i>.</i></span></h2>
+    <p>An app built alone, end to end: design, code, backend and the store.</p>
+  </div>
+  <div class="projects" id="projects-grid" data-stagger>
+    <article class="card tilt proj" data-reveal data-k="kotlin compose arch firebase ci test ai" data-name="BriefBook">
+      <span class="kind">Live on Google Play</span>
+      <h3>BriefBook</h3>
+      <p>A gamified book-summary app: audio summaries, streaks, leagues and a cast of owls. Modular Kotlin and Compose, a custom audio engine, and a Firebase backend.</p>
+      <p>Built with AI coding agents under my review: written architecture rules, 1,200+ automated tests, screenshot checks and CI on every pull request.</p>
+      <span class="big"><span data-count="2100">0</span></span><small>installs in the first three weeks</small>
+      <div class="tags" style="margin-top:16px"><span data-k="kotlin">Kotlin</span><span data-k="compose">Compose</span><span data-k="firebase">Cloud Functions</span><span data-k="arch">MVI</span><span data-k="test">Robolectric</span><span data-k="ci">CI/CD</span><span data-k="ai">AI agents, reviewed</span></div>
+      <a class="go" href="https://play.google.com/store/apps/details?id=com.mybriefbook.app" target="_blank" rel="noopener">See it on Google Play ↗</a>
+    </article>
+  </div>
+</section>
+
+<section class="wrap section" id="more" data-say="Fluent in English. Fluent in Kotlin.|Norwegian is a work in progress.">
+  <div class="sec-head" data-reveal>
+    <h2 class="sig"><span class="s1">More</span><span class="s2">The rest<i>.</i></span></h2>
+  </div>
+  <div class="grid3" data-stagger>
+    <div class="card" data-reveal>
+      <h4>Languages</h4>
+      <div class="lang">
+        <div><span class="row">English <small>Fluent</small></span><span class="bar2"><i style="--w:96%"></i></span></div>
+        <div><span class="row">Portuguese <small>Native</small></span><span class="bar2"><i style="--w:100%"></i></span></div>
+        <div><span class="row">Norwegian <small>A2 · Beginner</small></span><span class="bar2"><i style="--w:28%"></i></span></div>
+      </div>
+    </div>
+    <div class="card" data-reveal>
+      <h4>Education</h4>
+      <ul>
+        <li><b>Technology Degree (Tecnólogo) in Mobile Development</b><br>Cruzeiro do Sul, Brazil · Final results pending</li>
+      </ul>
+      <h4 style="margin-top:24px">Certificates</h4>
+      <ul>
+        <li><b>Kotlin Professional Certificate</b> · JetBrains, 2026</li>
+        <li><b>Kotlin Beyond Syntax</b> · 2026</li>
+        <li><b>Compose Multiplatform for Mobile</b> · in progress</li>
+      </ul>
+    </div>
+    <div class="card" data-reveal>
+      <h4>Toolbox</h4>
+      <ul>
+        <li><b>UI</b> · Jetpack Compose, Compose Multiplatform, Material 3</li>
+        <li><b>Architecture</b> · Clean Architecture, MVVM/MVI, multi-module</li>
+        <li><b>Async</b> · Coroutines, Flow, RxJava</li>
+        <li><b>Network</b> · Retrofit, Ktor</li>
+        <li><b>DI</b> · Koin, Hilt, Dagger</li>
+        <li><b>Testing</b> · JUnit5, Espresso, MockK, Turbine</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="band" data-reveal>
+    <h2>Want the paper version?</h2>
+    <p>Two pages, everything above and a bit more. Or just say hi on LinkedIn.</p>
+    <div class="cta">
+      <a class="btn violet" href="files/John-Kenedy-Resume.pdf" download><svg class="bold" viewBox="0 0 24 24"><path d="M12 3.5v11.5M6.5 10l5.5 5.5 5.5-5.5M4.5 20.5h15"/></svg>Download PDF</a>
+      <a class="link" href="mailto:john@johnkenedy.dev">john@johnkenedy.dev</a>
+    </div>
+    <div class="jk-pres" id="presBand" role="img" aria-label="Jowl, the owl, next to the PDF download"></div>
+    <div class="jk-notes left-of" id="notesBand" aria-live="polite"></div>
+  </div>
+
+  <footer class="foot">
+    <span>&copy; 2026 John Kenedy</span>
+    <nav><a href="index.html">Home</a><a href="https://www.linkedin.com/in/johnkenedy/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:john@johnkenedy.dev">Email</a><a href="https://github.com/johnkenedy" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@johnkenedy" target="_blank" rel="noopener">YouTube</a></nav>
+  </footer>
+</section>
+</main>
+
+<script src="drawn.js"></script>
+<script src="common.js"></script>
+<script>
+jkPresent(document.getElementById('presHero'), document.getElementById('notesHero'),
+  ['Two pages. No fluff.', 'Six years. I counted.', 'Millions of users. Zero owl complaints.', 'Banking, insurance, now airlines.', 'Tap the paper. It\'s the real PDF.', 'Kotlin first. Coffee second.']);
+jkPresent(document.getElementById('presBand'), document.getElementById('notesBand'),
+  ['The PDF has my approval.', 'Two pages. Prints nicely.', 'Or LinkedIn. He answers.', 'Email works too. I checked.', 'Download it. I\'ll know.']);
+</script>
+<script>
+{
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const touch = matchMedia('(hover: none)').matches;
+
+  // ---- the paper turns toward the cursor
+  const paper = document.getElementById('paper');
+  if (!touch && !still) addEventListener('mousemove', e => {
+    const r = paper.getBoundingClientRect();
+    const dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (innerWidth / 2)));
+    const dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (innerHeight / 2)));
+    const over = e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom;
+    paper.style.setProperty('--ry', (over ? 0 : -14 + dx * 16) + 'deg');
+    paper.style.setProperty('--rx', (over ? 0 : 6 - dy * 10) + 'deg');
+  }, { passive: true });
+
+  // ---- numbers count up when they come into view
+  const counters = document.querySelectorAll('[data-count]');
+  const countIo = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; countIo.unobserve(e.target);
+    const el = e.target, to = +el.dataset.count, t0 = performance.now(), dur = still ? 0 : 1400;
+    const fmt = n => n.toLocaleString('en-US');
+    const step = now => { const k = dur ? Math.min(1, (now - t0) / dur) : 1; el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), { threshold: .6 });
+  counters.forEach(c => countIo.observe(c));
+
+  // ---- language bars fill when seen
+  const langIo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); langIo.unobserve(e.target); } }), { threshold: .4 });
+  document.querySelectorAll('.lang').forEach(l => langIo.observe(l));
+
+  // ---- the career line fills as you scroll, a heart rides its tip, and each stop lights up as the tip passes it
+  const line = document.getElementById('line'), fill = document.getElementById('fill'), rider = document.getElementById('rider');
+  const stops = [...line.querySelectorAll('.stop')];
+  const ride = () => {
+    const r = line.getBoundingClientRect();
+    const h = r.height - 16;
+    const k = Math.max(0, Math.min(1, (innerHeight * .55 - r.top - 8) / h));
+    fill.style.height = (h * k) + 'px';
+    rider.style.top = (8 + h * k) + 'px';
+    for (const s of stops) s.classList.toggle('lit', s.offsetTop + 16 <= 8 + h * k + 2);
+  };
+  addEventListener('scroll', ride, { passive: true }); addEventListener('resize', ride); ride();
+
+  // ---- the stack lens: pick a skill, the roles and projects that used it light up
+  const chips = [...document.querySelectorAll('#chips .chip')];
+  const grid = document.getElementById('projects-grid');
+  const items = [...stops, ...grid.querySelectorAll('.proj')];
+  const say = document.getElementById('lensSay');
+  const label = { compose: 'Jetpack Compose', kotlin: 'Kotlin', arch: 'MVVM / MVI', firebase: 'Firebase', obs: 'Observability', test: 'Testing', ci: 'CI/CD', di: 'Koin / DI', ai: 'AI / LLM' };
+  const lines = {
+    compose: n => `in <b>${n} of ${items.length}</b>. Every job since 2021, and BriefBook.`,
+    kotlin: n => `in <b>${n} of ${items.length}</b>. Kotlin all the way down.`,
+    obs: n => `in <b>${n} of ${items.length}</b>. Datadog at Itaú, Firebase dashboards at PagBank.`,
+    ai: n => `in <b>${n} of ${items.length}</b>. AI agents write code under rules, tests and review.`,
+  };
+  let current = null;
+  const apply = k => {
+    current = k;
+    chips.forEach(c => c.classList.toggle('on', c.dataset.k === k));
+    line.classList.toggle('lensed', !!k); grid.classList.toggle('lensed', !!k);
+    let n = 0;
+    for (const it of items) {
+      const hit = !!k && it.dataset.k.split(' ').includes(k);
+      it.classList.toggle('match', hit); if (hit) n++;
+      it.querySelectorAll('.tags span').forEach(t => t.classList.toggle('hit', !!k && t.dataset.k === k));
+    }
+    if (!k) { say.innerHTML = 'Five roles and projects, one stack. Tap a skill.'; return; }
+    const names = items.filter(i => i.classList.contains('match')).map(i => i.dataset.name);
+    say.innerHTML = `<b>${label[k]}</b> ` + (lines[k] ? lines[k](n) : `in <b>${n} of ${items.length}</b>: ${names.join(', ')}.`);
+  };
+  chips.forEach(c => c.addEventListener('click', () => apply(current === c.dataset.k ? null : c.dataset.k)));
+}
+</script>
+<div id="buddy" aria-hidden="true"></div>
+<div id="buddy-say" class="buddy-say" aria-live="polite"><span class="shown"></span><span class="rest"></span></div>
+<div id="jowl" aria-hidden="true"><img data-f="idle" src="img/jowl/idle.webp" alt="" class="on"><img data-f="blink1" src="img/jowl/blink1.webp" alt=""><img data-f="blink2" src="img/jowl/blink2.webp" alt=""><img data-f="talk" src="img/jowl/talk.webp" alt=""><img data-f="talk-shut" src="img/jowl/talk-shut.webp" alt=""><img data-f="wave" src="img/jowl/wave.webp" alt=""><img data-f="wave2" src="img/jowl/wave2.webp" alt=""><img data-f="point" src="img/jowl/point.webp" alt=""><img data-f="surprised" src="img/jowl/surprised.webp" alt=""><img data-f="sleep" src="img/jowl/sleep.webp" alt=""><img data-f="fly-up" src="img/jowl/fly-up.webp" alt=""><img data-f="fly-mid" src="img/jowl/fly-mid.webp" alt=""><img data-f="fly-down" src="img/jowl/fly-down.webp" alt=""></div>
+<script src="composeApp.js"></script>
+</body>
+</html>
