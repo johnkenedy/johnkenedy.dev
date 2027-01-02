@@ -11,6 +11,7 @@ The Kotlin source of the Compose parts is in [johnkenedy.dev-compose](https://gi
 | `index.html` | Home page |
 | `resume.html`, `files/` | Résumé, as a page and as a PDF |
 | `lunde/` | Privacy policy and account deletion pages for Lunde, my Norwegian learning app |
+| `sixravens/` | Privacy policy and account deletion pages for Six Ravens, my interview practice app |
 | `phones.js` | The drawn phones in the showroom |
 | `drawn.css`, `drawn.js` | The hand-drawn look: paper, ink outlines and lines that move like hand animation |
 | `common.css`, `common.js` | Styles and motion shared by the inner pages |

@@ -1,0 +1,37 @@
+@font-face { font-family: Bricolage; src: url(bricolage.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+
+:root { --black: #08080a; --line: #2f2f34; --text: #f2f2f0; --soft: #c9c9cc; --quiet: #a2a2a7; --red: #c8412b; --red-text: #ff8a70; }
+* { box-sizing: border-box; }
+html { background: var(--black); -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--soft); font: 400 18px/1.6 Bricolage, system-ui, sans-serif; }
+.wrap { max-width: 744px; margin: 0 auto; padding: 0 24px; }
+.top { background: var(--red); }
+.top .wrap { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding-top: 32px; }
+.top div div { padding-bottom: 34px; }
+.top p { margin: 0 0 6px; color: #fff; font-weight: 600; }
+h1 { margin: 0; color: #fff; font-size: clamp(38px, 8.5vw, 62px); font-weight: 750; line-height: 1; letter-spacing: -.03em; text-wrap: balance; }
+.top img { width: clamp(132px, 34vw, 236px); height: auto; flex: none; display: block; }
+main { padding-top: 40px; }
+h2 { margin: 42px 0 8px; color: var(--text); font-size: 25px; font-weight: 700; line-height: 1.2; letter-spacing: -.015em; }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 12px; padding-left: 22px; }
+li { margin-bottom: 6px; }
+b { color: var(--text); font-weight: 650; }
+a { color: var(--red-text); text-underline-offset: 3px; }
+.lede { color: var(--text); font-size: 21px; line-height: 1.5; }
+.date { color: var(--quiet); font-size: 16px; }
+table { width: 100%; margin-bottom: 18px; border-collapse: collapse; font-size: 17px; line-height: 1.45; }
+th, td { padding: 13px 16px 13px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+td:first-child { width: 52%; }
+thead th { border-top: 0; color: var(--quiet); font-size: 15px; font-weight: 500; }
+.button { display: inline-block; margin: 8px 0 16px; padding: 14px 28px; border-radius: 99px; background: var(--red); color: #fff; font-weight: 650; text-decoration: none; }
+.button:hover { background: #b53823; }
+:focus-visible { outline: 3px solid var(--red-text); outline-offset: 3px; }
+footer { padding: 42px 0 56px; font-size: 16px; }
+footer a { margin-right: 20px; }
+@media (max-width: 560px) {
+  body { font-size: 17px; }
+  thead { display: none; }
+  tr { display: block; padding: 12px 0; border-top: 1px solid var(--line); }
+  th, td, td:first-child { display: block; width: auto; padding: 0; border: 0; }
+}
